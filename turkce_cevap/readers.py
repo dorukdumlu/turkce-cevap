@@ -23,7 +23,7 @@ SCALES = {"yüz": 100, "bin": 1000, "milyon": 10**6, "milyar": 10**9}
 NUMBER_SUFFIXES = {
     "", "i", "ı", "u", "ü", "yi", "yı", "yu", "yü", "e", "a", "ye", "ya",
     "de", "da", "te", "ta", "den", "dan", "ten", "tan",
-    "le", "la", "yle", "yla", "lik", "lık", "luk", "lük",
+    "deki", "daki", "teki", "taki", "le", "la", "yle", "yla", "lik", "lık", "luk", "lük",
 }
 ABLATIVE = ("den", "dan", "ten", "tan")
 # "ikimiz", "üçümüz": the two, three of us
@@ -54,7 +54,7 @@ NO_OBJECTION_RE = re.compile(r"\b(?:sorun|sıkıntı|problem|mahsur|sakınca|iti
 UNDECIDED_RE = re.compile(r"\b(?:fikrim|bilgim|haberim) yok\b|\bemin değil")
 # "almayayım", "istemiyoruz", "aramayın"; not every "-miyorum": "ben çay içmiyorum" answers something else
 NEGATED_VERB_RE = re.compile(
-    r"(?:^(?:iste|et|onayla|san|yap|kullan|gerek|ihtiyaç)m[ıiuü]yor(?:um|uz)?|m[ae]y[ae]y[ıi]m|m[ae]y[ae]l[ıi]m|m[ae]y[ıi]n|m[ae]s[ıi]n(?:lar|ler)?)$"
+    r"(?:^(?:iste|et|onayla|san|düşün|yap|kullan|gerek|ihtiyaç)m[ıiuü]yor(?:um|uz)?|m[ae]y[ae]y[ıi]m|m[ae]y[ae]l[ıi]m|m[ae]y[ıi]n|m[ae]s[ıi]n(?:lar|ler)?)$"
 )
 NOT_A_NO = ("bil", "hatırla", "anla", "duy", "emin", "çıkara")
 PERMISSION_RE = re.compile(r"[ae]bilirsin(?:iz)?$")
@@ -620,6 +620,9 @@ def parse_time(text: str) -> Parsed:
         if not clock and k and tokens[h.first - 1] in ("saat", "saati", "saatte"):
             hits = hits[k:]
             break
+    at = [h for h in hits if tokens[h.last].endswith(("de", "da", "te", "ta"))]
+    if len(at) == 1 and at[0] is hits[0] and len(hits) == 2 and not clock:
+        hits = at  # "dokuzda yedi": ate at nine
     while len(hits) >= 2 and hits[0].value == 0 and hits[1].first == hits[0].last + 1:
         hits = hits[1:]  # "sıfır sekiz otuz"
     if len(hits) >= 2 and any(t in ("veya", "ya", "yada", "yoksa", "olmazsa") for t in tokens):
@@ -703,7 +706,7 @@ def parse_yes_no(
     unsure = UNDECIDED_RE.search(low) is not None
     low = NO_OBJECTION_RE.sub("tamam", UNDECIDED_RE.sub(" ", low))
     tokens = tokenize(low)
-    if tokens and set(tokens) == {"var"}:
+    if tokens and set(tokens) in ({"var"}, {"lütfen"}):
         return Parsed("value", True)
     last = None
     plain = False  # an outright yes or no, not only "olur" or a verb

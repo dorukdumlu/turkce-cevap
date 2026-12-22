@@ -92,6 +92,9 @@ NUMBERS = [
 ]
 
 TIMES = [
+    # from the fourth answer set
+    ("gece on ikideki", Parsed("value", (0, 0))),
+    ("dün akşam dokuzda yedi", Parsed("value", (21, 0))),
     # from the third answer set
     ("sanırım akşam dokuza yirmi vardı", Parsed("value", (20, 40))),
     ("üç saattir elektrik yok", NONE),

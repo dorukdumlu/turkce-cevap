@@ -1,6 +1,6 @@
 """The readers on answers to other questions than the survey's: bookings, banks, clinics, orders.
 
-  python -X utf8 eval/run_domains.py [--data data/answers_r3.jsonl] [--show wrong|all|none]
+  python -X utf8 eval/run_domains.py [--data data/answers_r4.jsonl] [--show wrong|all|none]
 
 Each line names its reader. A choice line also has the keywords and the number of options.
 """
@@ -37,7 +37,7 @@ def outcome(expected: dict, got: Parsed) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default=str(ROOT / "data/answers_r3.jsonl"))
+    ap.add_argument("--data", default=str(ROOT / "data/answers_r4.jsonl"))
     ap.add_argument("--show", choices=("wrong", "all", "none"), default="none")
     ap.add_argument("--no-question", action="store_true", help="read yes and no without the question")
     args = ap.parse_args()

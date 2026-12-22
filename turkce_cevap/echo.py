@@ -33,6 +33,7 @@ _IMPERATIVE = re.compile(r"y?[ıiuü]n(?:[ıiuü]z)?")
 _VOWELS = "aeıioöuü"
 _SOFT = {"t": "[td]", "d": "[td]", "k": "[kğ]", "ğ": "[kğ]", "p": "[pb]", "b": "[pb]", "ç": "[çc]", "c": "[çc]"}
 _NUMBERS = frozenset([*TENS, *UNITS])  # "altı" is also al-tı
+_QUESTION_WORDS = ("nereye", "nerede", "nereden", "nasıl", "hangi", "niye", "neden", "kime", "kaça")
 _NOT_ECHOES = ("sorum", "sorunum")
 
 
@@ -50,7 +51,8 @@ def _verb(word: str) -> tuple[str, str] | None:
             continue
         for form in (_NO, _YES):
             m = form.fullmatch(word, cut)
-            if m and not _IMPERATIVE.fullmatch(word, cut):  # "emin misiniz" is not a verb
+            # "emin misiniz" is not a verb, and "girdiniz" is gir-, not gi-r-diniz
+            if m and not _IMPERATIVE.fullmatch(word, cut) and not (m.lastgroup == "future" and _WAS.search(word)):
                 return word[:cut], m.lastgroup or ""
     return None
 
@@ -100,6 +102,8 @@ def echoed_answer(question: list[str], answer: list[str]) -> bool | str | None:
     """True or False when the answer repeats the question's verb or predicate, None when it does not,
     UNDECIDED when it repeats it about something else ("bahçede olsun mu?" "içeride olsun")."""
     verbs, predicate, before = _question_verbs(question)
+    if any(t.startswith(_QUESTION_WORDS) for t in answer):
+        return UNDECIDED  # "nereye göndereceğim": a question back
     said: bool | str | None = None
     for k, tok in enumerate(answer):
         following = answer[k + 1] if k + 1 < len(answer) else ""
@@ -117,6 +121,8 @@ def echoed_answer(question: list[str], answer: list[str]) -> bool | str | None:
             mine = re.sub(r"(?<=.)[ıiuü]n[ıiuü]z", "[ıiuü](?:m|n[ıiuü]z)", predicate[:-1]) + _SOFT.get(predicate[-1], predicate[-1])
             if re.fullmatch(mine + _NOMINAL, tok):
                 said = not following.startswith("değil")
+        if tok.startswith("değilim") and predicate and k == 0:
+            said = False  # "velisi siz misiniz?" "değilim, teyzesiyim"
         for stem, tense in verbs:
             found = _form(stem, tok)
             if found is None:
@@ -132,6 +138,8 @@ def echoed_answer(question: list[str], answer: list[str]) -> bool | str | None:
                 said = UNDECIDED
             elif predicate == "siz" and not re.search(r"[mk]$", tok):
                 said = UNDECIDED  # "siz mi yaptınız?" "eşim yaptı"
+            elif value and predicate not in ("", "siz") and not any(t.startswith(predicate) for t in answer):
+                said = UNDECIDED  # "nakit mi ödeyeceksiniz?" "kartla ödeyeceğim"
             else:
                 said = value
             break

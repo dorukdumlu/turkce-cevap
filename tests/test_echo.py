@@ -5,6 +5,14 @@ import pytest
 from turkce_cevap import NONE, Parsed, parse_yes_no
 
 PAIRS = [
+    # from the fourth answer set
+    ("Seviye belirleme sınavına girdiniz mi?", "girdim b bir çıktı", True),
+    ("İlanı internette gördünüz mü?", "bir arkadaşım söyledi ilanı görmedim", False),
+    ("Öğrencinin velisi siz misiniz?", "değilim teyzesiyim", False),
+    ("Fotoğraf gönderebilir misiniz?", "nereye göndereceğim", None),
+    ("Kapıda nakit mi ödeyeceksiniz?", "kartla ödeyeceğim", None),
+    ("Kapıda nakit mi ödeyeceksiniz?", "nakit ödeyeceğim", True),
+    ("Sizi aktarmamı ister misiniz?", "lütfen", True),
     ("Kargonuz ulaştı mı?", "ulaştı", True),
     ("Kargonuz ulaştı mı?", "ulaşmadı", False),
     ("Kargonuz ulaştı mı?", "henüz ulaşmadı", False),
@@ -35,11 +43,11 @@ PAIRS = [
     ("Evcil hayvanınız var mı?", "bir sorum var", None),
     ("Emin misiniz?", "eminim", True),
     ("Emin misiniz?", "emin değilim", None),
-    ("Emin misiniz?", "değilim", None),
+    ("Emin misiniz?", "değilim", False),
     ("Müsait misiniz?", "müsaidim", True),
     ("Müsait misiniz?", "müsaitim", True),
     ("Müsait misiniz?", "müsait değilim", False),
-    ("Müsait misiniz?", "değilim", None),
+    ("Müsait misiniz?", "değilim", False),
     ("Tekrar aramamızı ister misiniz?", "isterim", True),
     ("Tekrar aramamızı ister misiniz?", "istemem", False),
     ("Tekrar aramamızı ister misiniz?", "istemiyorum", False),

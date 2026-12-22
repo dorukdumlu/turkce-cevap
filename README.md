@@ -17,6 +17,8 @@ parse_score("ona dokuz veririm")           # 9: "ona" is the pronoun here
 parse_score("onu veririm")                 # Parsed(kind='ambiguous', value=10): ask "On mu dediniz?"
 parse_score("beş", 1, 5)                   # another scale
 parse_yes_no("doğru değil")                # False
+parse_yes_no("ulaştı", question="Kargonuz ulaştı mı?")       # True: answered with the verb
+parse_yes_no("gelemem", question="Yarın gelebilir misiniz?")  # False
 parse_choice("sonuncusu", {"vadeli": 2}, 3)  # 3
 ```
 
@@ -34,12 +36,13 @@ What they handle, because a recognizer's transcript of a real answer has it:
 - hundreds to billions, decimals and prices ("iki buçuk milyon", "2.450,75", "dokuz nokta beş")
 - what is not the answer: a bound ("en az beş", "altıdan sonra"), a duration ("üç gün sonra", "yarım saat"),
   two different things ("iki yetişkin bir çocuk"), a phone number
+- yes and no said with the question's own verb, when you pass the question: "ulaştı", "ulaşmadı",
+  "gelirim", "gelemeyeceğim", "müsaidim". "Gelirsem ararım" and an answer in another tense are neither
 - "yok" that means yes ("sorun yok") and "değil" that does ("yanlış değil")
 
 What they do not handle:
 
-- Yes and no said with the question's own verb. "Kargonuz ulaştı mı?" "Ulaştı." is a yes only to somebody
-  who knows the question. `parse_yes_no` returns `none` for it; pass the verb in `yes=` and `no=`.
+- Yes and no that take knowledge of the world: "Faturanızı ödediniz mi?" "Dün yatırdım." They come back `none`.
 - Dates and days of the week, names, addresses, long digit strings.
 - Two clauses that need understanding: "uçak on birde, bizi sekizde alsanız iyi olur".
 
@@ -54,7 +57,7 @@ Install from a checkout: `python -m pip install .` (Python 3.10 or later). Not o
 - `survey/`: a tea and coffee survey built on it (cups a day, one of four drinks, a 0-10 score, a usual
   time). `survey/parse.py` adds the survey's own words to the general readers, `survey/script.py` holds
   every line an agent says, `survey/flow.py` is the state machine: one user turn in, one `Turn` out.
-- `data/`: 720 written answers to those questions and 260 to other bots' questions, each labelled with what it
+- `data/`: 720 written answers to those questions and 500 to other bots' questions, each labelled with what it
   means.
 - `eval/`: how well the readers do on the written answers.
 - `bench/`: the same after speech recognizers. `bench/out/` has every transcript, so the tables below can
@@ -70,20 +73,27 @@ python -X utf8 -m pytest -q
 All sets are in recognizer style and labelled by meaning. Separate model agents wrote them without seeing
 the readers; none comes from real callers.
 
-**Other domains.** 260 answers to a booking, bank, clinic, cargo, insurance, shop or garage bot. The code was
-committed (`e2714fd`) before the file was opened, and scored once:
+**Other bots' questions.** 240 answers to airline, school, vet, gym, telecom, real estate, restaurant and HR
+questions. The code was committed (`093c1e8`) before the file was opened, and scored once. A second agent
+labelled the answers without seeing the first labels: they agree on 239 of 240.
 
-| `data/answers_r3.jsonl`, first run | n | right | re-ask | wrong value |
+| `data/answers_r4.jsonl`, first run | n | right | re-ask | wrong value |
 |---|---|---|---|---|
-| `parse_number` | 100 | 91 | 6 | 3 |
-| `parse_time` | 70 | 63 | 3 | 4 |
-| `parse_yes_no` | 60 | 42 | 15 | 3 |
-| `parse_choice` | 30 | 29 | 1 | 0 |
-| **all** | **260** | **225 (86.5%)** | 25 | **10 (3.8%)** |
+| `parse_yes_no`, with the question | 120 | 99 | 17 | 4 |
+| `parse_number` | 50 | 48 | 2 | 0 |
+| `parse_time` | 50 | 48 | 1 | 1 |
+| `parse_choice` | 20 | 20 | 0 | 0 |
+| **all** | **240** | **215 (89.6%)** | 20 | **5 (2.1%)** |
 
-That is the number to quote. The version before it, written for the survey alone, got 180 right and 42
-wrong on the same file. Some of the misses were fixed afterwards, so today's code gets 235 right with 3
-wrong there, and that measures nothing.
+That is the number to quote (95% interval 85 to 93%). Without the question, `parse_yes_no` got 63 of the same
+120 right, with 55 re-asks and 2 wrong. The question adds 36 right answers and 2 wrong ones.
+
+An earlier set, `data/answers_r3.jsonl` (260 answers: bookings, banks, clinics, cargo, insurance), was used the
+same way one version before, at `e2714fd` and without the question: 225 right (86.5%), 25 re-asks, 10 wrong. The
+version before that, written for the survey alone, got 180 right and 42 wrong on it.
+
+Some of the misses in both were fixed after the first run. Today's code gets 222 and 247 right, and that
+measures nothing.
 
 **The survey.** 720 answers in two sets, both used for development since:
 
@@ -99,6 +109,8 @@ Four round 1 labels were changed in an audit, each with the reason in its `note`
 
 ```bash
 python -X utf8 eval/run_domains.py --show all
+python -X utf8 eval/run_domains.py --no-question
+python -X utf8 eval/run_domains.py --data data/answers_r3.jsonl
 python -X utf8 eval/run_answers.py --show none
 python -X utf8 eval/run_answers.py --data data/answers_r2.jsonl --show none
 ```
