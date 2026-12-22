@@ -36,7 +36,7 @@ PRONOUN_ON_SUFFIXES = {"u", "a", "un", "da", "dan", "la", "lar", "ları", "lara"
 YES_WORDS = frozenset({
     "evet", "evt", "he", "hı", "hıhı", "hıhım", "hım", "tamam", "olur", "peki", "aynen",
     "doğru", "tabii", "tabi", "elbette", "onaylıyorum", "olabilir",
-    "kesinlikle", "tamamdır", "doğrudur", "olurum", "olsun", "sevinirim", "istiyorum", "istiyoruz", "isterim",
+    "kesinlikle", "tamamdır", "doğrudur", "olurum", "sevinirim", "isterim",
     "isteriz", "kabul", "uygun", "uygundur", "müsaitim", "müsaidim", "hazırım",
     "benim", "ok", "okay", "okey", "yes", "yeah", "yep", "sure",
 })
@@ -45,10 +45,11 @@ NO_WORDS = frozenset({
     "sanmam", "gerekmez", "kalsın", "vazgeçtim", "cık", "no", "nope",
 })
 # A yes only when nothing else was said: "yok, sonra yapalım" stays a no
-WEAK_YES = frozenset({"yapalım", "alalım", "alayım"})
+WEAK_YES = frozenset({"yapalım", "alalım", "alayım", "olsun"})
+WANT = ("istiyorum", "istiyoruz")  # a yes in a short answer; "bir operatörle görüşmek istiyorum" is not
 YES_PHRASES = ("neden olmasın", "niye olmasın", "olmaz mı", "olmaz olur mu", "yanlış değil", "why not")
 # "sorun yok", "bence sakıncası yok": no objection
-NO_OBJECTION_RE = re.compile(r"\b(?:sorun|sıkıntı|problem|mahsur|sakınca|itiraz|engel)\w* yok\b")
+NO_OBJECTION_RE = re.compile(r"\b(?:sorun|sıkıntı|problem|mahsur|sakınca|itiraz|engel)\w* yok\b|\b(?:sorun|problem) değil\b")
 UNDECIDED_RE = re.compile(r"\b(?:fikrim|bilgim|haberim) yok\b|\bemin değil")
 # "almayayım", "istemiyoruz", "aramayın"; not every "-miyorum": "ben çay içmiyorum" answers something else
 NEGATED_VERB_RE = re.compile(
@@ -196,12 +197,12 @@ def number_hits(tokens: list[str], onda_is_ten: bool = False) -> list[_Hit]:
         i = hit.last + 1
     for a, b in zip(hits, hits[1:]):
         # "altı yedi yüz", "yirmi otuz bin": the scale word belongs to both
-        if a.last + 1 == b.first and not a.scales and not a.ambiguous and 0 < a.value < b.value:
+        if a.last + 1 == b.first and not a.ambiguous and 0 < a.value < b.value:
             factor = 1
             for scale in reversed(b.scales):
                 if a.value * factor * scale < b.value:
                     factor *= scale
-            if a.value < b.lead or a.value >= 100:
+            if a.value >= 100 or (not a.scales and a.value < b.lead):
                 a.value *= factor
     return hits
 
@@ -307,7 +308,7 @@ RANGE_LINKS = frozenset({
     "en", "olmadı", "mi", "mı", "mu", "mü", "falan", "filan", "yani", "hatta", "ve", "ıı", "ııı", "şey", "civarı", "gibi",
 })
 BOUND_WORDS = (
-    "fazla", "fazlası", "üstü", "üzeri", "geçmez", "geçmesin", "aşmaz", "aşmasın", "minimum", "maksimum",
+    "fazla", "fazlası", "üstü", "üzeri", "geçmez", "geçmesin", "aşmaz", "aşmasın", "geçti", "aştı", "minimum", "maksimum",
     "altında", "üstünde", "üzerinde",
 )
 DONT_KNOW = ("bilmiyor", "bilmem", "bilemem", "bilemiyor", "bilmedi", "hatırlamıyor", "düşünmedi", "fikrim")
@@ -328,8 +329,8 @@ def _with_number(text: str) -> str:
 
 def _is_bound(tokens: list[str], hits: list[_Hit]) -> bool:
     """'en az beş', 'beşten fazla', 'yüze kadar': a limit, not the amount."""
-    if any(t in BOUND_WORDS for t in tokens):
-        return True
+    if any(t in BOUND_WORDS and tokens[max(k - 1, 0)] != "çok" for k, t in enumerate(tokens)):
+        return True  # but "çok fazla" is a complaint
     for a, b in zip(tokens, tokens[1:]):
         if a == "en" and b in ("az", "çok", "azından", "azı"):
             return True
@@ -370,6 +371,8 @@ def parse_number(text: str, zero_stems: tuple[str, ...] = (), reject_stems: tupl
         return NONE  # "bazen hiç içmiyorum": some days none, so no daily number
     low = re.sub(r"(\d+)\s*[-–]\s*(\d+)", r"\1 \2", low)
     tokens = tokenize(low)
+    if "üzerinden" in tokens[1:-1]:
+        tokens = tokens[tokens.index("üzerinden") + 1 :]  # "on üzerinden yedi"
     if reject_stems and any(t.startswith(reject_stems) for t in tokens):
         return NONE  # another unit than the one asked for
     hits = number_hits(tokens)
@@ -486,7 +489,7 @@ def parse_choice(text: str, keywords: dict[str, int], n: int) -> Parsed:
 def _hour_minute_from_relative(tokens: list[str], hits: list[_Hit]) -> tuple[int, int] | None:
     """'üçü çeyrek geçe' = 3:15, 'dörde çeyrek var' = 3:45, 'altıya on var' = 5:50."""
     past = any(t in ("geçe", "geçiyor", "geçerken") for t in tokens)
-    to = "var" in tokens or "kala" in tokens
+    to = any(t in ("var", "vardı", "kala") for t in tokens)
     if not (past or to) or not hits:
         return None
     hour = int(hits[0].value)
@@ -553,7 +556,7 @@ def _drop_durations_and_dates(tokens: list[str]) -> list[str]:
             stem = "dört" if stem == "dörd" else stem
             if stem in WORD_VALUES:
                 out[k] = stem
-    relative = any(t in ("var", "kala", "geçe", "geçiyor", "geçerken") for t in out)
+    relative = any(t in ("var", "vardı", "kala", "geçe", "geçiyor", "geçerken") for t in out)
     drop: set[int] = set()
     for h in number_hits(out, onda_is_ten=True):
         span = range(h.first, h.last + 1)
@@ -563,7 +566,7 @@ def _drop_durations_and_dates(tokens: list[str]) -> list[str]:
             drop.update(span)
         elif nxt.startswith(("dakika", "dk")) and not relative:
             drop.update(span)
-        elif re.fullmatch(r"saat(?:e|te|lik|liğine|i)?", nxt) and before != "saat":
+        elif re.fullmatch(r"saat(?:e|te|tir|lik|liğine|i)?", nxt) and before != "saat":
             following = out[h.last + 2] if h.last + 2 < len(out) else ""
             if _split_number_word(following) is None and not following[:1].isdigit():
                 drop.update(span)
@@ -579,6 +582,8 @@ def _is_time_bound(tokens: list[str]) -> bool:
     for a, b in zip(tokens, tokens[1:]):
         word = _split_number_word(a)
         suffixed = a in (*ABLATIVE, "e", "a", "ye", "ya") or (word is not None and a != word[0])
+        if a == "yüzden":
+            continue  # "o yüzden erken olsun"
         if a.endswith(ABLATIVE) and suffixed and b.startswith(("sonra", "önce", "itibaren", "beri", "erken", "geç")):
             return True
         if suffixed and a[-1] in "ae" and not a.endswith(("de", "da", "te", "ta")) and b == "kadar":
@@ -703,6 +708,8 @@ def parse_yes_no(text: str, yes: frozenset[str] = frozenset(), no: frozenset[str
         elif NEGATED_VERB_RE.search(t) and not t.startswith(NOT_A_NO):
             last = False
         elif (t in WEAK_YES or PERMISSION_RE.search(t)) and last is None and "sonra" not in tokens:
+            last = True
+        elif t in WANT and last is None and len(tokens) <= 3:
             last = True
         prev = t
     if last is None or (unsure and not plain):

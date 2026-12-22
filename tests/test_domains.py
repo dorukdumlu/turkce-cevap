@@ -7,6 +7,11 @@ from turkce_cevap import NONE, Parsed, parse_choice, parse_number, parse_score, 
 PAYMENT = {"nakit": 1, "kart": 2, "havale": 3}
 
 NUMBERS = [
+    # from the third answer set
+    ("dört yüz beş yüz bin arası", Parsed("range", 400000, 500000)),
+    ("yüz bini geçti", NONE),
+    ("bin iki yüz seksen lira geldi bu ay çok fazla", Parsed("value", 1280)),
+    ("yani on üzerinden yedi diyelim", Parsed("value", 7)),
     ("yedi yüz elli lira", Parsed("value", 750)),
     ("2 milyon 500 bin", Parsed("value", 2500000)),
     ("iki yüz elli bin lira civarı", Parsed("value", 250000)),
@@ -87,6 +92,10 @@ NUMBERS = [
 ]
 
 TIMES = [
+    # from the third answer set
+    ("sanırım akşam dokuza yirmi vardı", Parsed("value", (20, 40))),
+    ("üç saattir elektrik yok", NONE),
+    ("aç geleceğim o yüzden erken olsun sabah 8", Parsed("value", (8, 0))),
     ("üç gün sonra saat beşte", Parsed("value", (5, 0))),
     ("yarın iki kişi saat sekizde", Parsed("value", (8, 0))),
     ("on beş mart saat üçte", Parsed("value", (3, 0))),
@@ -133,6 +142,10 @@ TIMES = [
 ]
 
 YES_NO = [
+    # from the third answer set
+    ("tabii sorun değil", Parsed("value", True)),
+    ("yok içeride olsun hava soğuk", Parsed("value", False)),
+    ("önce bir operatörle görüşmek istiyorum", NONE),
     ("sorun yok", Parsed("value", True)),
     ("gerek yok teşekkürler", Parsed("value", False)),
     ("bence sakıncası yok", Parsed("value", True)),

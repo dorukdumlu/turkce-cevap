@@ -8,6 +8,9 @@ from turkce_cevap import parse_number, parse_score, parse_time, parse_yes_no, pa
 
 parse_number("günde iki üç bardak")        # Parsed(kind='range', value=2, high=3)
 parse_number("dört yok yok beş")           # 5: a self-correction
+parse_number("yüz elli bin lira")          # 150000, and so are "150 bin" and "150.000"
+parse_number("altı yedi yüz lira")         # Parsed(kind='range', value=600, high=700)
+parse_number("bir dakika")                 # Parsed(kind='none'): the caller wants you to wait
 parse_time("akşam yediye çeyrek var")      # (18, 45)
 parse_time("Akşam 11.10 var.")             # (22, 50): the clock an STT writes for "on bire on var"
 parse_score("ona dokuz veririm")           # 9: "ona" is the pronoun here
@@ -28,7 +31,17 @@ What they handle, because a recognizer's transcript of a real answer has it:
 - "buçuk", "çeyrek geçe", "çeyrek var", "yarım", "gece yarısı", day parts ("akşam yedi" is 19:00)
 - digits and clocks where words were spoken ("7 buçuk", "Akşam 6.30", "Haftada 2-3")
 - "on" against the pronoun: "onu", "ona", "onun" are forms of "ten" and of "it"
-- bounds that are not a value ("ondan az", "en fazla beş")
+- hundreds to billions, decimals and prices ("iki buçuk milyon", "2.450,75", "dokuz nokta beş")
+- what is not the answer: a bound ("en az beş", "altıdan sonra"), a duration ("üç gün sonra", "yarım saat"),
+  two different things ("iki yetişkin bir çocuk"), a phone number
+- "yok" that means yes ("sorun yok") and "değil" that does ("yanlış değil")
+
+What they do not handle:
+
+- Yes and no said with the question's own verb. "Kargonuz ulaştı mı?" "Ulaştı." is a yes only to somebody
+  who knows the question. `parse_yes_no` returns `none` for it; pass the verb in `yes=` and `no=`.
+- Dates and days of the week, names, addresses, long digit strings.
+- Two clauses that need understanding: "uçak on birde, bizi sekizde alsanız iyi olur".
 
 `turkce_cevap.numbers` goes the other way, for an agent's own lines: `to_words(2450)`,
 `clock_words(14, 45)`, ordinals and the locative suffix, so no digit reaches the TTS.
@@ -41,7 +54,8 @@ Install from a checkout: `python -m pip install .` (Python 3.10 or later). Not o
 - `survey/`: a tea and coffee survey built on it (cups a day, one of four drinks, a 0-10 score, a usual
   time). `survey/parse.py` adds the survey's own words to the general readers, `survey/script.py` holds
   every line an agent says, `survey/flow.py` is the state machine: one user turn in, one `Turn` out.
-- `data/`: 720 written answers to those questions, each labelled with what it means.
+- `data/`: 720 written answers to those questions and 260 to other bots' questions, each labelled with what it
+  means.
 - `eval/`: how well the readers do on the written answers.
 - `bench/`: the same after speech recognizers. `bench/out/` has every transcript, so the tables below can
   be recomputed without an account or audio.
@@ -53,22 +67,38 @@ python -X utf8 -m pytest -q
 
 ## Reading the written answers
 
-Two sets in recognizer style (no punctuation, digits, self-corrections, fillers, slang, English,
-off-topic), labelled by meaning. Each was written by a separate model agent that never saw the parser or
-the other set; neither comes from survey respondents.
+All sets are in recognizer style and labelled by meaning. Separate model agents wrote them without seeing
+the readers; none comes from real callers.
+
+**Other domains.** 260 answers to a booking, bank, clinic, cargo, insurance, shop or garage bot. The code was
+committed (`e2714fd`) before the file was opened, and scored once:
+
+| `data/answers_r3.jsonl`, first run | n | right | re-ask | wrong value |
+|---|---|---|---|---|
+| `parse_number` | 100 | 91 | 6 | 3 |
+| `parse_time` | 70 | 63 | 3 | 4 |
+| `parse_yes_no` | 60 | 42 | 15 | 3 |
+| `parse_choice` | 30 | 29 | 1 | 0 |
+| **all** | **260** | **225 (86.5%)** | 25 | **10 (3.8%)** |
+
+That is the number to quote. The version before it, written for the survey alone, got 180 right and 42
+wrong on the same file. Some of the misses were fixed afterwards, so today's code gets 235 right with 3
+wrong there, and that measures nothing.
+
+**The survey.** 720 answers in two sets, both used for development since:
 
 | set | right | re-ask (one more turn) | wrong value |
 |---|---|---|---|
 | round 1, test half (216), first version | 173 (80.1%) | 27 | 16 (7.4%) |
 | round 1, test half, after fixes driven by the other half | 200 (92.6%) | 11 | 5 (2.3%) |
-| **round 2 (300), held out, first run** | **263 (87.7%)** | 28 | **9 (3.0%)** |
+| round 2 (300), first run | 263 (87.7%) | 28 | 9 (3.0%) |
+| round 2 without the 92 answers that are also in round 1 (208), first run | 171 (82.2%) | 28 | 9 (4.3%) |
 
-The round 2 row is the number to quote: the parser had never been changed with those answers in view.
-Both sets were used for development after it, so today's code does better on them (420 of 420, and 270 of
-300 with 3 wrong) and that measures nothing. Four round 1 labels were changed in an audit, each with the
-reason in its `note`.
+The two authors wrote 92 of the same answers ("evet", "on beş"), so the last row is the fair one for round 2.
+Four round 1 labels were changed in an audit, each with the reason in its `note`.
 
 ```bash
+python -X utf8 eval/run_domains.py --show all
 python -X utf8 eval/run_answers.py --show none
 python -X utf8 eval/run_answers.py --data data/answers_r2.jsonl --show none
 ```
@@ -82,7 +112,7 @@ correction, then a random pick. This is the hard part of the set.
 |---|---|---|---|---|---|
 | The text, no recognizer | | 113 | 5 | 2 | |
 | Whisper large-v3-turbo, local | 47.3% | 69 | 36 | 15 | 9/22 |
-| Whisper large-v3, local | 50.4% | 67 | 43 | 10 | 8/22 |
+| Whisper large-v3, local | 50.4% | 68 | 42 | 10 | 8/22 |
 | ElevenLabs Scribe v1 | 38.0% | 77 | 36 | 7 | 12/22 |
 | ElevenLabs Scribe v2 | 29.5% | 78 | 33 | 9 | 13/22 |
 | Google chirp_3 | 25.6% | 92 | 22 | 6 | 9/22 |
@@ -98,7 +128,7 @@ python -X utf8 bench/score.py whisper-turbo whisper-large-v3-human elevenlabs-sc
   development data.
 - Scribe ran without keyterms; compare it with plain chirp_3, not with the row that has phrases.
 - StreamingRecognize gave the same transcript as batch on 119 of the 120 clips.
-- With four synthetic voices (2,880 clips) Whisper turbo reached 2,553 right, 283 re-asks and 44 wrong:
+- With four synthetic voices (2,880 clips) Whisper turbo reached 2,559 right, 279 re-asks and 42 wrong:
   clean read speech is the easy case.
 
 ### Other voices: 380 single words from 252 speakers
@@ -107,16 +137,16 @@ The survey's words in the Turkish test split of the Multilingual Spoken Words Co
 
 | 380 clips | Right | Re-ask | Wrong value |
 |---|---|---|---|
-| Whisper large-v3-turbo, local | 101 | 270 | 9 |
-| Google chirp_3 | 298 | 58 | 24 |
-| Google chirp_3 + 31 adaptation phrases | 327 | 29 | 24 |
+| Whisper large-v3-turbo, local | 99 | 271 | 10 |
+| Google chirp_3 | 298 | 60 | 22 |
+| Google chirp_3 + 31 adaptation phrases | 327 | 31 | 22 |
 
 ```bash
 python -X utf8 bench/mswc.py report whisper-turbo google-chirp3 google-chirp3-hints
 ```
 
 - The phrases made 29 clips right that plain chirp_3 missed and lost none.
-- 10 of chirp_3's 24 wrong values are a hundred for a unit ("900" for "dokuz"). With the last 0.4 s of those
+- With the phrases, 10 of chirp_3's 22 wrong values are a hundred for a unit ("900" for "dokuz"). With the last 0.4 s of those
   clips silenced, 8 came back as the unit: the word was cut from a sentence that went on with "yüz".
 - The set has no "on" (its shortest keyword is three letters) and 6 clips of "onu" and "ona". A word cut from a
   sentence is not a word said as an answer.

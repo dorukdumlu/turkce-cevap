@@ -1,0 +1,260 @@
+{"reader": "number", "question": "Rezervasyon kaç kişilik olacak?", "text": "4 kişiyiz", "expected": {"kind": "value", "value": 4}}
+{"reader": "number", "question": "Rezervasyon kaç kişilik olacak?", "text": "iki kişilik olsun lütfen", "expected": {"kind": "value", "value": 2}}
+{"reader": "number", "question": "Kaç gece konaklayacaksınız?", "text": "üç gece", "expected": {"kind": "value", "value": 3}}
+{"reader": "number", "question": "Kaç gece konaklayacaksınız?", "text": "bir hafta kalacağız yani yedi gece", "expected": {"kind": "value", "value": 7}}
+{"reader": "number", "question": "Kaç oda istiyorsunuz?", "text": "tek oda yeterli", "expected": {"kind": "value", "value": 1}}
+{"reader": "number", "question": "Kaç lira ödemek istiyorsunuz?", "text": "bin beş yüz lira", "expected": {"kind": "value", "value": 1500}}
+{"reader": "number", "question": "Kaç lira ödemek istiyorsunuz?", "text": "1.500 TL ödeyeceğim", "expected": {"kind": "value", "value": 1500}}
+{"reader": "number", "question": "Ne kadar kredi çekmek istiyorsunuz?", "text": "150 bin lira", "expected": {"kind": "value", "value": 150000}}
+{"reader": "number", "question": "Ne kadar kredi çekmek istiyorsunuz?", "text": "iki yüz elli bin düşünüyorum", "expected": {"kind": "value", "value": 250000}}
+{"reader": "number", "question": "Konut kredisi için hangi tutarı düşünüyorsunuz?", "text": "iki buçuk milyon", "expected": {"kind": "value", "value": 2500000}}
+{"reader": "number", "question": "Evin değeri yaklaşık ne kadar?", "text": "valla dört milyon civarı bir şey", "expected": {"kind": "value", "value": 4000000}}
+{"reader": "number", "question": "Evin değeri yaklaşık ne kadar?", "text": "3,5 milyon gibi", "expected": {"kind": "value", "value": 3500000}}
+{"reader": "number", "question": "Aylık geliriniz ne kadar?", "text": "42.000", "expected": {"kind": "value", "value": 42000}}
+{"reader": "number", "question": "Aylık geliriniz ne kadar?", "text": "net otuz sekiz bin beş yüz alıyorum", "expected": {"kind": "value", "value": 38500}}
+{"reader": "number", "question": "Krediyi kaç ay vadeyle istersiniz?", "text": "36 ay", "expected": {"kind": "value", "value": 36}}
+{"reader": "number", "question": "Krediyi kaç ay vadeyle istersiniz?", "text": "24 ay olabilir", "expected": {"kind": "value", "value": 24}}
+{"reader": "number", "question": "Kaç taksit yapalım?", "text": "altı taksit yapalım", "expected": {"kind": "value", "value": 6}}
+{"reader": "number", "question": "Kaç taksit yapalım?", "text": "dokuz taksit yok yok on iki olsun", "expected": {"kind": "value", "value": 12}}
+{"reader": "number", "question": "Hastanın yaşı kaç?", "text": "67 yaşında", "expected": {"kind": "value", "value": 67}}
+{"reader": "number", "question": "Hastanın yaşı kaç?", "text": "annem için arıyorum yetmiş iki", "expected": {"kind": "value", "value": 72}}
+{"reader": "number", "question": "Çocuğunuz kaç yaşında?", "text": "beş buçuk yaşında", "expected": {"kind": "value", "value": 5.5}}
+{"reader": "number", "question": "Kaç kilosunuz?", "text": "83 kiloyum", "expected": {"kind": "value", "value": 83}}
+{"reader": "number", "question": "Boyunuz kaç santim?", "text": "178", "expected": {"kind": "value", "value": 178}}
+{"reader": "number", "question": "Ateşiniz kaç derece?", "text": "otuz sekiz buçuk", "expected": {"kind": "value", "value": 38.5}}
+{"reader": "number", "question": "Ateşiniz kaç derece?", "text": "en son ölçtüğümde 39,2 idi", "expected": {"kind": "value", "value": 39.2}}
+{"reader": "number", "question": "Şikayetiniz kaç gündür sürüyor?", "text": "on gündür falan", "expected": {"kind": "value", "value": 10}}
+{"reader": "number", "question": "Kolinin ağırlığı kaç kilo?", "text": "on iki buçuk kilo geldi", "expected": {"kind": "value", "value": 12.5}}
+{"reader": "number", "question": "Kolinin ağırlığı kaç kilo?", "text": "3,5 kilo", "expected": {"kind": "value", "value": 3.5}}
+{"reader": "number", "question": "Kaç koli göndereceksiniz?", "text": "sekiz koli var", "expected": {"kind": "value", "value": 8}}
+{"reader": "number", "question": "Kaç koli göndereceksiniz?", "text": "ııı şimdi bakıyorum beş tane", "expected": {"kind": "value", "value": 5}}
+{"reader": "number", "question": "Gönderinin değeri kaç lira?", "text": "750 lira", "expected": {"kind": "value", "value": 750}}
+{"reader": "number", "question": "Kapıda ödeme tutarınız ne kadardı?", "text": "dört yüz seksen dokuz lira doksan kuruş", "expected": {"kind": "value", "value": 489.9}}
+{"reader": "number", "question": "Kapıda ödeme tutarınız ne kadardı?", "text": "349,90", "expected": {"kind": "value", "value": 349.9}}
+{"reader": "number", "question": "Aracınız kaç kilometrede?", "text": "120 bin kilometrede", "expected": {"kind": "value", "value": 120000}}
+{"reader": "number", "question": "Aracınız kaç kilometrede?", "text": "87.500", "expected": {"kind": "value", "value": 87500}}
+{"reader": "number", "question": "Aracınız kaç kilometrede?", "text": "tam bilmiyorum ama doksan bin civarındadır", "expected": {"kind": "value", "value": 90000}}
+{"reader": "number", "question": "Aracınızın model yılı nedir?", "text": "iki bin on dokuz model", "expected": {"kind": "value", "value": 2019}}
+{"reader": "number", "question": "Aracınızın kasko değeri ne kadar?", "text": "1 milyon 200 bin lira", "expected": {"kind": "value", "value": 1200000}}
+{"reader": "number", "question": "Hasar tutarı yaklaşık ne kadar?", "text": "usta 18 bin dedi", "expected": {"kind": "value", "value": 18000}}
+{"reader": "number", "question": "Hasar tutarı yaklaşık ne kadar?", "text": "sanırım yirmi beş bin lira civarı", "expected": {"kind": "value", "value": 25000}}
+{"reader": "number", "question": "Kaç adet sipariş vermek istiyorsunuz?", "text": "20 adet", "expected": {"kind": "value", "value": 20}}
+{"reader": "number", "question": "Kaç adet sipariş vermek istiyorsunuz?", "text": "üç pardon dört tane alayım", "expected": {"kind": "value", "value": 4}}
+{"reader": "number", "question": "Kaç ürünü iade etmek istiyorsunuz?", "text": "sadece bir tanesini", "expected": {"kind": "value", "value": 1}}
+{"reader": "number", "question": "Kaç ürünü iade etmek istiyorsunuz?", "text": "İkisini de iade edeceğim.", "expected": {"kind": "value", "value": 2}}
+{"reader": "number", "question": "Elektrik sayacınızda hangi değer yazıyor?", "text": "14326", "expected": {"kind": "value", "value": 14326}}
+{"reader": "number", "question": "Su sayacınızdaki değeri okur musunuz?", "text": "842 yazıyor", "expected": {"kind": "value", "value": 842}}
+{"reader": "number", "question": "Son faturanız ne kadar geldi?", "text": "bin iki yüz seksen lira geldi bu ay çok fazla", "expected": {"kind": "value", "value": 1280}}
+{"reader": "number", "question": "Son faturanız ne kadar geldi?", "text": "şey altı yüz kırk lira gibi bir şeydi", "expected": {"kind": "value", "value": 640}}
+{"reader": "number", "question": "Eviniz kaç metrekare?", "text": "yüz on metrekare", "expected": {"kind": "value", "value": 110}}
+{"reader": "number", "question": "Eviniz kaç metrekare?", "text": "Brüt 135 metrekare.", "expected": {"kind": "value", "value": 135}}
+{"reader": "number", "question": "Kredi kartı limitinizi ne kadar yapalım?", "text": "seksen bine çıkaralım", "expected": {"kind": "value", "value": 80000}}
+{"reader": "number", "question": "Kredi kartı limitinizi ne kadar yapalım?", "text": "elli bin değil de yetmiş beş bin olsun", "expected": {"kind": "value", "value": 75000}}
+{"reader": "number", "question": "Hesabınıza ne kadar yatıracaksınız?", "text": "10.000 lira", "expected": {"kind": "value", "value": 10000}}
+{"reader": "number", "question": "Şubemizin hizmetine bir ile on arasında kaç puan verirsiniz?", "text": "dokuz veririm", "expected": {"kind": "value", "value": 9}}
+{"reader": "number", "question": "Hizmetimize bir ile on arasında kaç puan verirsiniz?", "text": "yani on üzerinden yedi diyelim", "expected": {"kind": "value", "value": 7}, "note": "out of ten is the scale"}
+{"reader": "number", "question": "Peşinat olarak yüzde kaç ödemek istersiniz?", "text": "yüzde yirmi", "expected": {"kind": "value", "value": 20}}
+{"reader": "number", "question": "Peşinat olarak yüzde kaç ödemek istersiniz?", "text": "%30 verebilirim", "expected": {"kind": "value", "value": 30}}
+{"reader": "number", "question": "Düğün yemeği için kaç davetli olacak?", "text": "350 kişi bekliyoruz", "expected": {"kind": "value", "value": 350}}
+{"reader": "number", "question": "Toplantı salonu kaç kişilik olsun?", "text": "60 kişilik", "expected": {"kind": "value", "value": 60}}
+{"reader": "number", "question": "Kaç poliçeniz var?", "text": "iki tane var biri kasko biri trafik", "expected": {"kind": "value", "value": 2}}
+{"reader": "number", "question": "Borcunuzun ne kadarını bugün ödeyeceksiniz?", "text": "şimdilik beş bin lirasını ödeyeyim", "expected": {"kind": "value", "value": 5000}}
+{"reader": "number", "question": "Kaç dolar bozdurmak istiyorsunuz?", "text": "2.000 dolar", "expected": {"kind": "value", "value": 2000}}
+{"reader": "number", "question": "Kaç dolar bozdurmak istiyorsunuz?", "text": "yani şey sekiz yüz dolar vardı elimde", "expected": {"kind": "value", "value": 800}}
+{"reader": "number", "question": "Kaç lastik değiştirilecek?", "text": "dördü de değişecek", "expected": {"kind": "value", "value": 4}}
+{"reader": "number", "question": "Kaç kişi kahvaltı alacak?", "text": "hepimiz alacağız altı kişi", "expected": {"kind": "value", "value": 6}}
+{"reader": "number", "question": "Kaç kişi geleceksiniz?", "text": "üç dört kişi", "expected": {"kind": "range", "value": 3, "high": 4}}
+{"reader": "number", "question": "Kaç kişi geleceksiniz?", "text": "on on iki kişi oluruz herhalde", "expected": {"kind": "range", "value": 10, "high": 12}}
+{"reader": "number", "question": "Tamir için ne kadar bütçe ayırdınız?", "text": "beş altı bin lira", "expected": {"kind": "range", "value": 5000, "high": 6000}}
+{"reader": "number", "question": "Gecelik bütçeniz ne kadar?", "text": "2.000 ile 3.000 arası", "expected": {"kind": "range", "value": 2000, "high": 3000}}
+{"reader": "number", "question": "Gecelik bütçeniz ne kadar?", "text": "1500 2000 lira arası bir şey", "expected": {"kind": "range", "value": 1500, "high": 2000}}
+{"reader": "number", "question": "Paket kaç kilo?", "text": "yedi sekiz kilo vardır", "expected": {"kind": "range", "value": 7, "high": 8}}
+{"reader": "number", "question": "Faturanız genelde ne kadar geliyor?", "text": "üç yüz dört yüz lira geliyor", "expected": {"kind": "range", "value": 300, "high": 400}}
+{"reader": "number", "question": "Kaç gündür ağrınız var?", "text": "iki üç gündür var", "expected": {"kind": "range", "value": 2, "high": 3}}
+{"reader": "number", "question": "Araç için ne kadar kredi düşünüyorsunuz?", "text": "dört yüz beş yüz bin arası", "expected": {"kind": "range", "value": 400000, "high": 500000}}
+{"reader": "number", "question": "Günde kaç sipariş gönderiyorsunuz?", "text": "günde 40-50 sipariş", "expected": {"kind": "range", "value": 40, "high": 50}}
+{"reader": "number", "question": "Kaç gece kalmayı planlıyorsunuz?", "text": "beş ya da altı gece", "expected": {"kind": "range", "value": 5, "high": 6}, "note": "two adjacent candidates read as a range"}
+{"reader": "number", "question": "Tahmini hasar ne kadar?", "text": "ııı on beş yirmi bin lira tutar sanırım", "expected": {"kind": "range", "value": 15000, "high": 20000}}
+{"reader": "number", "question": "Rezervasyon kaç kişilik olacak?", "text": "2 yetişkin 1 çocuk", "expected": {"kind": "none"}}
+{"reader": "number", "question": "Kaç kişi konaklayacak?", "text": "daha belli değil ya", "expected": {"kind": "none"}}
+{"reader": "number", "question": "Ne kadar kredi çekmek istiyorsunuz?", "text": "en fazla ne kadar çekebilirim", "expected": {"kind": "none"}}
+{"reader": "number", "question": "Krediyi kaç ay vadeyle istersiniz?", "text": "faiz oranı kaç şu anda", "expected": {"kind": "none"}}
+{"reader": "number", "question": "Aylık geliriniz ne kadar?", "text": "bunu söylemek istemiyorum", "expected": {"kind": "none"}}
+{"reader": "number", "question": "Aracınız kaç kilometrede?", "text": "bilmiyorum araç şu an yanımda değil", "expected": {"kind": "none"}}
+{"reader": "number", "question": "Aracınız kaç kilometrede?", "text": "yüz bini geçti", "expected": {"kind": "none"}, "note": "lower bound only"}
+{"reader": "number", "question": "Kaç kişi geleceksiniz?", "text": "en az 10 kişi oluruz", "expected": {"kind": "none"}}
+{"reader": "number", "question": "Gecelik bütçeniz ne kadar?", "text": "üç bini geçmesin", "expected": {"kind": "none"}, "note": "upper bound only"}
+{"reader": "number", "question": "Paket kaç kilo?", "text": "beş kilodan fazla", "expected": {"kind": "none"}}
+{"reader": "number", "question": "Paket kaç kilo?", "text": "tartmadım ki hiç", "expected": {"kind": "none"}}
+{"reader": "number", "question": "Kaç koli göndereceksiniz?", "text": "iki koli bir de üç zarf var", "expected": {"kind": "none"}, "note": "two different things counted"}
+{"reader": "number", "question": "Su sayacınızdaki değeri okur musunuz?", "text": "bir dakika sayaca bakıp geleyim", "expected": {"kind": "none"}, "note": "asks to wait"}
+{"reader": "number", "question": "Ne kadar ödemek istiyorsunuz?", "text": "borcum ne kadar görünüyor", "expected": {"kind": "none"}}
+{"reader": "number", "question": "Kaç taksit yapalım?", "text": "taksit istemiyorum", "expected": {"kind": "none"}, "note": "could be read as single payment, but no amount given"}
+{"reader": "number", "question": "Son faturanız ne kadar geldi?", "text": "hatırlamıyorum valla eşim ödüyor", "expected": {"kind": "none"}}
+{"reader": "number", "question": "Kaç adet sipariş vermek istiyorsunuz?", "text": "telefonum 0532 418 27 65 oradan arayın", "expected": {"kind": "none"}}
+{"reader": "number", "question": "Kaç ürünü iade etmek istiyorsunuz?", "text": "kargom hâlâ gelmedi benim", "expected": {"kind": "none"}}
+{"reader": "number", "question": "Eviniz kaç metrekare?", "text": "brüt mü net mi", "expected": {"kind": "none"}}
+{"reader": "number", "question": "Çocuğunuz kaç yaşında?", "text": "bir saniye bekler misiniz", "expected": {"kind": "none"}}
+{"reader": "number", "question": "Hasar tutarı yaklaşık ne kadar?", "text": "daha servise göstermedim", "expected": {"kind": "none"}}
+{"reader": "number", "question": "Kredi kartı limitinizi ne kadar yapalım?", "text": "müşteri temsilcisine bağlanmak istiyorum", "expected": {"kind": "none"}}
+{"reader": "number", "question": "Kaç davetli bekliyorsunuz?", "text": "yüz kişiden az olur", "expected": {"kind": "none"}}
+{"reader": "time", "question": "Rezervasyonunuz saat kaç için olsun?", "text": "akşam sekiz", "expected": {"kind": "value", "value": [20, 0]}}
+{"reader": "time", "question": "Rezervasyonunuz saat kaç için olsun?", "text": "yedi buçuk olsun", "expected": {"kind": "value", "value": [7, 30]}}
+{"reader": "time", "question": "Rezervasyonunuz saat kaç için olsun?", "text": "akşam 7.30 gibi geliriz", "expected": {"kind": "value", "value": [19, 30]}}
+{"reader": "time", "question": "Rezervasyonunuz saat kaç için olsun?", "text": "20.30", "expected": {"kind": "value", "value": [20, 30]}}
+{"reader": "time", "question": "Masayı kaça ayırayım?", "text": "sekize ayırın", "expected": {"kind": "value", "value": [8, 0]}}
+{"reader": "time", "question": "Masayı kaça ayırayım?", "text": "yedi yok sekiz olsun akşam", "expected": {"kind": "value", "value": [20, 0]}}
+{"reader": "time", "question": "Masayı kaça ayırayım?", "text": "dokuzu çeyrek geçe", "expected": {"kind": "value", "value": [9, 15]}}
+{"reader": "time", "question": "Randevunuzu saat kaça alalım?", "text": "sabah 9", "expected": {"kind": "value", "value": [9, 0]}}
+{"reader": "time", "question": "Randevunuzu saat kaça alalım?", "text": "on buçuk uygun bana", "expected": {"kind": "value", "value": [10, 30]}}
+{"reader": "time", "question": "Randevunuzu saat kaça alalım?", "text": "öğleden sonra iki", "expected": {"kind": "value", "value": [14, 0]}}
+{"reader": "time", "question": "Randevunuzu saat kaça alalım?", "text": "14.30 varsa alayım", "expected": {"kind": "value", "value": [14, 30]}}
+{"reader": "time", "question": "Randevunuzu saat kaça alalım?", "text": "15.45", "expected": {"kind": "value", "value": [15, 45]}}
+{"reader": "time", "question": "Muayene için hangi saat uygun?", "text": "on bire çeyrek kala", "expected": {"kind": "value", "value": [10, 45]}}
+{"reader": "time", "question": "Muayene için hangi saat uygun?", "text": "yarın öğleden sonra üç buçukta gelebilirim", "expected": {"kind": "value", "value": [15, 30]}}
+{"reader": "time", "question": "Muayene için hangi saat uygun?", "text": "ııı şey sabah on olabilir mi", "expected": {"kind": "value", "value": [10, 0]}, "note": "phrased as a question but proposes a time"}
+{"reader": "time", "question": "Kuryemiz saat kaçta gelsin?", "text": "saat 5'te gelsin", "expected": {"kind": "value", "value": [5, 0]}}
+{"reader": "time", "question": "Kuryemiz saat kaçta gelsin?", "text": "akşamüstü beş gibi evde olurum", "expected": {"kind": "value", "value": [17, 0]}}
+{"reader": "time", "question": "Kuryemiz saat kaçta gelsin?", "text": "18:00", "expected": {"kind": "value", "value": [18, 0]}}
+{"reader": "time", "question": "Paketi saat kaçta teslim alabilirsiniz?", "text": "altı buçukta işten çıkıyorum yedide evdeyim yedi olsun", "expected": {"kind": "value", "value": [7, 0]}}
+{"reader": "time", "question": "Paketi saat kaçta teslim alabilirsiniz?", "text": "öğlen on ikide", "expected": {"kind": "value", "value": [12, 0]}}
+{"reader": "time", "question": "Otele saat kaçta giriş yapacaksınız?", "text": "gece on iki gibi varırız", "expected": {"kind": "value", "value": [0, 0]}}
+{"reader": "time", "question": "Otele saat kaçta giriş yapacaksınız?", "text": "uçağımız geç iniyor gece bir gibi", "expected": {"kind": "value", "value": [1, 0]}}
+{"reader": "time", "question": "Otele saat kaçta giriş yapacaksınız?", "text": "on altıda", "expected": {"kind": "value", "value": [16, 0]}}
+{"reader": "time", "question": "Otele saat kaçta giriş yapacaksınız?", "text": "akşam on civarı", "expected": {"kind": "value", "value": [22, 0]}}
+{"reader": "time", "question": "Uyandırma servisini kaça ayarlayalım?", "text": "sabah 6.30", "expected": {"kind": "value", "value": [6, 30]}}
+{"reader": "time", "question": "Uyandırma servisini kaça ayarlayalım?", "text": "beşi yirmi geçe uyandırın", "expected": {"kind": "value", "value": [5, 20]}}
+{"reader": "time", "question": "Uyandırma servisini kaça ayarlayalım?", "text": "06.45 lütfen", "expected": {"kind": "value", "value": [6, 45]}}
+{"reader": "time", "question": "Havaalanı transferi saat kaçta olsun?", "text": "sabaha karşı dört", "expected": {"kind": "value", "value": [4, 0]}}
+{"reader": "time", "question": "Havaalanı transferi saat kaçta olsun?", "text": "uçak on birde bizi sekizde alsanız iyi olur", "expected": {"kind": "value", "value": [8, 0]}}
+{"reader": "time", "question": "Aracınızı saat kaçta bırakacaksınız?", "text": "sabah sekiz buçukta bırakırım", "expected": {"kind": "value", "value": [8, 30]}}
+{"reader": "time", "question": "Aracınızı saat kaçta bırakacaksınız?", "text": "Saat dokuzda.", "expected": {"kind": "value", "value": [9, 0]}}
+{"reader": "time", "question": "Aracınızı saat kaçta teslim alırsınız?", "text": "akşam altıya doğru uğrarım", "expected": {"kind": "value", "value": [18, 0]}, "note": "approximate, but one clock time"}
+{"reader": "time", "question": "Aracınızı saat kaçta teslim alırsınız?", "text": "17.30", "expected": {"kind": "value", "value": [17, 30]}}
+{"reader": "time", "question": "Teknik ekip saat kaçta gelsin?", "text": "öğleden sonra dört uygun", "expected": {"kind": "value", "value": [16, 0]}}
+{"reader": "time", "question": "Teknik ekip saat kaçta gelsin?", "text": "cuma günü 11'de", "expected": {"kind": "value", "value": [11, 0]}}
+{"reader": "time", "question": "Teknik ekip saat kaçta gelsin?", "text": "13.00 olabilir", "expected": {"kind": "value", "value": [13, 0]}}
+{"reader": "time", "question": "Kesinti saat kaçta başladı?", "text": "üçe on kala falan gitti elektrik", "expected": {"kind": "value", "value": [2, 50]}}
+{"reader": "time", "question": "Kesinti saat kaçta başladı?", "text": "dün gece 11.30'da", "expected": {"kind": "value", "value": [23, 30]}}
+{"reader": "time", "question": "Kaza saat kaçta oldu?", "text": "sabah sekizi on geçe", "expected": {"kind": "value", "value": [8, 10]}}
+{"reader": "time", "question": "Kaza saat kaçta oldu?", "text": "sanırım akşam dokuza yirmi vardı", "expected": {"kind": "value", "value": [20, 40]}}
+{"reader": "time", "question": "Kaza saat kaçta oldu?", "text": "tam hatırlamıyorum ama 16.15 gibi", "expected": {"kind": "value", "value": [16, 15]}}
+{"reader": "time", "question": "Sizi saat kaçta arayalım?", "text": "yarın sabah on birde arayın", "expected": {"kind": "value", "value": [11, 0]}}
+{"reader": "time", "question": "Sizi saat kaçta arayalım?", "text": "işteyim akşam yediden önce açamam yedi iyi", "expected": {"kind": "value", "value": [19, 0]}}
+{"reader": "time", "question": "Sizi saat kaçta arayalım?", "text": "öğlen bir buçukta molam var o zaman arayın", "expected": {"kind": "value", "value": [13, 30]}}
+{"reader": "time", "question": "Sizi saat kaçta arayalım?", "text": "on dokuz", "expected": {"kind": "value", "value": [19, 0]}}
+{"reader": "time", "question": "Şubemizdeki görüşme saat kaçta olsun?", "text": "iki pardon üç buçuk diyelim", "expected": {"kind": "value", "value": [3, 30]}}
+{"reader": "time", "question": "Şubemizdeki görüşme saat kaçta olsun?", "text": "öğleden önce on", "expected": {"kind": "value", "value": [10, 0]}}
+{"reader": "time", "question": "Otomatik ödeme saat kaçta yapılsın?", "text": "gece yarısı", "expected": {"kind": "value", "value": [0, 0]}, "note": "names a clock time, not just a day part"}
+{"reader": "time", "question": "Kahvaltıyı odanıza saat kaçta getirelim?", "text": "dokuz buçuk ya da neyse dokuz olsun", "expected": {"kind": "value", "value": [9, 0]}}
+{"reader": "time", "question": "Kahvaltıyı odanıza saat kaçta getirelim?", "text": "sabah yedi kırk beşte", "expected": {"kind": "value", "value": [7, 45]}}
+{"reader": "time", "question": "Doğum günü organizasyonu saat kaçta başlasın?", "text": "cumartesi akşam sekiz buçukta başlasın", "expected": {"kind": "value", "value": [20, 30]}}
+{"reader": "time", "question": "Geç çıkış için saat kaç uygun?", "text": "on dört", "expected": {"kind": "value", "value": [14, 0]}}
+{"reader": "time", "question": "Kan tahlili için saat kaçta gelirsiniz?", "text": "aç geleceğim o yüzden erken olsun sabah 8", "expected": {"kind": "value", "value": [8, 0]}}
+{"reader": "time", "question": "Kan tahlili için saat kaçta gelirsiniz?", "text": "sekizi beş geçe orada olurum", "expected": {"kind": "value", "value": [8, 5]}}
+{"reader": "time", "question": "Rezervasyonunuz saat kaç için olsun?", "text": "en geç kaça kadar açıksınız", "expected": {"kind": "none"}}
+{"reader": "time", "question": "Rezervasyonunuz saat kaç için olsun?", "text": "yedi ya da sekiz fark etmez", "expected": {"kind": "none"}, "note": "two candidate times"}
+{"reader": "time", "question": "Randevunuzu saat kaça alalım?", "text": "18.00'den sonra uygunum", "expected": {"kind": "none"}}
+{"reader": "time", "question": "Randevunuzu saat kaça alalım?", "text": "en erken hangi saat boş", "expected": {"kind": "none"}}
+{"reader": "time", "question": "Muayene için hangi saat uygun?", "text": "salı günü olursa iyi olur", "expected": {"kind": "none"}}
+{"reader": "time", "question": "Kuryemiz saat kaçta gelsin?", "text": "ikiyle dört arası evdeyim", "expected": {"kind": "none"}}
+{"reader": "time", "question": "Kuryemiz saat kaçta gelsin?", "text": "öğleden sonra gelsin", "expected": {"kind": "none"}}
+{"reader": "time", "question": "Paketi saat kaçta teslim alabilirsiniz?", "text": "yarım saat sonra evdeyim", "expected": {"kind": "none"}}
+{"reader": "time", "question": "Otele saat kaçta giriş yapacaksınız?", "text": "trafiğe bağlı şimdi bir şey diyemem", "expected": {"kind": "none"}}
+{"reader": "time", "question": "Aracınızı saat kaçta bırakacaksınız?", "text": "15 martta bırakacağım", "expected": {"kind": "none"}}
+{"reader": "time", "question": "Teknik ekip saat kaçta gelsin?", "text": "09.00 ile 12.00 arası olsun", "expected": {"kind": "none"}}
+{"reader": "time", "question": "Kesinti saat kaçta başladı?", "text": "üç saattir elektrik yok", "expected": {"kind": "none"}}
+{"reader": "time", "question": "Kaza saat kaçta oldu?", "text": "bilmiyorum ben arabada değildim", "expected": {"kind": "none"}}
+{"reader": "time", "question": "Sizi saat kaçta arayalım?", "text": "beşten önce aramayın", "expected": {"kind": "none"}, "note": "only a bound"}
+{"reader": "time", "question": "Şubemizdeki görüşme saat kaçta olsun?", "text": "eşime bir sorayım bekleyin", "expected": {"kind": "none"}}
+{"reader": "time", "question": "Havaalanı transferi saat kaçta olsun?", "text": "ücreti ne kadar transferin", "expected": {"kind": "none"}}
+{"reader": "yes_no", "question": "Rezervasyonunuzu onaylıyor musunuz?", "text": "evet onaylıyorum", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Rezervasyonunuzu onaylıyor musunuz?", "text": "Aynen öyle.", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Yarın saat ikideki randevunuza gelebilecek misiniz?", "text": "gelirim inşallah", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Yarın saat ikideki randevunuza gelebilecek misiniz?", "text": "maalesef gelemeyeceğim işim çıktı", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "Faturanızı şimdi ödemek ister misiniz?", "text": "olur ödeyelim", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Faturanızı şimdi ödemek ister misiniz?", "text": "şimdi değil sonra hallederim", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "Otomatik ödeme talimatı vermek ister misiniz?", "text": "yok istemiyorum", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "Otomatik ödeme talimatı vermek ister misiniz?", "text": "iyi olur valla hep unutuyorum", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Görüşmemizin kaydedilmesine izin veriyor musunuz?", "text": "tabii sorun değil", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Görüşmemizin kaydedilmesine izin veriyor musunuz?", "text": "hayır izin vermiyorum", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "Kampanyalarımızdan haberdar olmak ister misiniz?", "text": "gerek yok teşekkürler", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "Kampanyalarımızdan haberdar olmak ister misiniz?", "text": "lütfen beni bir daha aramayın", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "Kargonuz elinize ulaştı mı?", "text": "ulaştı dün aldım", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Kargonuz elinize ulaştı mı?", "text": "hâlâ bekliyorum gelen giden yok", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "Paketi komşunuza bırakabilir miyiz?", "text": "bırakabilirsiniz", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Paketi komşunuza bırakabilir miyiz?", "text": "yok yok komşuya bırakmayın", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "Adresiniz Moda Caddesi numara on iki, doğru mu?", "text": "doğru", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Adresiniz Moda Caddesi numara on iki, doğru mu?", "text": "yanlış ben taşındım oradan", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "Ahmet Bey ile mi görüşüyorum?", "text": "buyurun benim", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Ahmet Bey ile mi görüşüyorum?", "text": "yanlış numara", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "Siparişinizi iptal etmemi ister misiniz?", "text": "evet iptal edin lütfen", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Siparişinizi iptal etmemi ister misiniz?", "text": "iptal etmeyin kalsın", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "Siparişinizi iptal etmemi ister misiniz?", "text": "evet yani hayır iptal etmeyelim vazgeçtim", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "Poliçenizi yenilemek istiyor musunuz?", "text": "yenileyelim", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Poliçenizi yenilemek istiyor musunuz?", "text": "başka yerden yaptırdım ben onu", "expected": {"kind": "value", "value": false}, "note": "implicit refusal"}
+{"reader": "yes_no", "question": "Kazada yaralanan oldu mu?", "text": "çok şükür olmadı", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "Araç şu an çalışıyor mu?", "text": "çalışıyor ama ses yapıyor", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Araç şu an çalışıyor mu?", "text": "hiç çalışmıyor marş basmıyor", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "Size yedek araç verelim mi?", "text": "çok iyi olur", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Yağ değişimini de yapalım mı?", "text": "hazır gelmişken onu da yapın", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Yağ değişimini de yapalım mı?", "text": "onu geçen ay yaptırdım gerek yok", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "İlaç alerjiniz var mı?", "text": "var penisiline alerjim var", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "İlaç alerjiniz var mı?", "text": "bildiğim kadarıyla yok", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "Daha önce kliniğimize geldiniz mi?", "text": "ilk defa geleceğim", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "Daha önce kliniğimize geldiniz mi?", "text": "geldim geçen sene", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Size bilgilendirme mesajı gönderebilir miyim?", "text": "hı hı gönderin", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Masanız bahçede olsun mu?", "text": "fark etmez olabilir", "expected": {"kind": "value", "value": true}, "note": "indifferent but accepts"}
+{"reader": "yes_no", "question": "Masanız bahçede olsun mu?", "text": "yok içeride olsun hava soğuk", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "Kahvaltı dahil olsun mu?", "text": "olsun olsun", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Bir saat sonrasına masa ayırsam olur mu?", "text": "tamamdır", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Kartınızı kapatmak istediğinizden emin misiniz?", "text": "eminim kapatın gitsin", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Bu işlemi siz mi yaptınız?", "text": "ben yapmadım öyle bir şey", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "İnternetiniz şu an geldi mi?", "text": "ııı evet şimdi geldi galiba", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Modemi kapatıp açtınız mı?", "text": "üç kere denedim olmadı", "expected": {"kind": "value", "value": true}, "note": "did restart it; the failure refers to the result"}
+{"reader": "yes_no", "question": "Başka bir konuda yardımcı olabilir miyim?", "text": "yok sağ olun bu kadar", "expected": {"kind": "value", "value": false}}
+{"reader": "yes_no", "question": "Ürünü değişim yerine iade etmek ister misiniz?", "text": "tabii ki paramı geri istiyorum", "expected": {"kind": "value", "value": true}}
+{"reader": "yes_no", "question": "Rezervasyonunuzu onaylıyor musunuz?", "text": "saat kaçaydı o", "expected": {"kind": "none"}}
+{"reader": "yes_no", "question": "Otomatik ödeme talimatı vermek ister misiniz?", "text": "bunun bir ücreti var mı", "expected": {"kind": "none"}}
+{"reader": "yes_no", "question": "Poliçenizi yenilemek istiyor musunuz?", "text": "fiyatına bağlı", "expected": {"kind": "none"}}
+{"reader": "yes_no", "question": "Poliçenizi yenilemek istiyor musunuz?", "text": "indirim yaparsanız düşünürüm", "expected": {"kind": "none"}}
+{"reader": "yes_no", "question": "Yarın saat ikideki randevunuza gelebilecek misiniz?", "text": "daha bilmiyorum işe göre belli olacak", "expected": {"kind": "none"}}
+{"reader": "yes_no", "question": "Kargonuz elinize ulaştı mı?", "text": "hangi kargo", "expected": {"kind": "none"}}
+{"reader": "yes_no", "question": "Ahmet Bey ile mi görüşüyorum?", "text": "siz kimsiniz", "expected": {"kind": "none"}}
+{"reader": "yes_no", "question": "Siparişinizi iptal etmemi ister misiniz?", "text": "bi dakika eşime sorayım", "expected": {"kind": "none"}}
+{"reader": "yes_no", "question": "Kazada yaralanan oldu mu?", "text": "alo sesiniz gelmiyor", "expected": {"kind": "none"}}
+{"reader": "yes_no", "question": "Kasko teklifimizi dinlemek ister misiniz?", "text": "ne teklifi anlamadım", "expected": {"kind": "none"}}
+{"reader": "yes_no", "question": "Tansiyon hastalığınız var mı?", "text": "emin değilim hiç ölçtürmedim", "expected": {"kind": "none"}}
+{"reader": "yes_no", "question": "Size yedek araç verelim mi?", "text": "kaç gün sürecek ki tamir", "expected": {"kind": "none"}}
+{"reader": "yes_no", "question": "Kredi başvurunuzu başlatalım mı?", "text": "önce bir operatörle görüşmek istiyorum", "expected": {"kind": "none"}}
+{"reader": "yes_no", "question": "Aboneliğinizi üst pakete geçirelim mi?", "text": "bir düşüneyim", "expected": {"kind": "none"}, "note": "soft refusal in practice, but not decided"}
+{"reader": "choice", "question": "Masanız nerede olsun: bahçe, teras yoksa salon mu?", "text": "terasta olsun", "keywords": {"bahçe": 1, "teras": 2, "salon": 3}, "n": 3, "expected": {"kind": "value", "value": 2}}
+{"reader": "choice", "question": "Masanız nerede olsun: bahçe, teras yoksa salon mu?", "text": "bahçe varsa bahçe", "keywords": {"bahçe": 1, "teras": 2, "salon": 3}, "n": 3, "expected": {"kind": "value", "value": 1}}
+{"reader": "choice", "question": "Masanız nerede olsun: bahçe, teras yoksa salon mu?", "text": "teras soğuk olur şimdi salon olsun", "keywords": {"bahçe": 1, "teras": 2, "salon": 3}, "n": 3, "expected": {"kind": "value", "value": 3}}
+{"reader": "choice", "question": "Hangi odayı istersiniz: standart, deluxe ya da suit?", "text": "standart yeterli bize", "keywords": {"standart": 1, "deluxe": 2, "delüks": 2, "suit": 3, "süit": 3}, "n": 3, "expected": {"kind": "value", "value": 1}}
+{"reader": "choice", "question": "Hangi odayı istersiniz: standart, deluxe ya da suit?", "text": "en sondaki", "keywords": {"standart": 1, "deluxe": 2, "delüks": 2, "suit": 3, "süit": 3}, "n": 3, "expected": {"kind": "value", "value": 3}}
+{"reader": "choice", "question": "Nasıl ödemek istersiniz: kredi kartı, havale yoksa kapıda ödeme mi?", "text": "kredi kartıyla ödeyeceğim", "keywords": {"kredi": 1, "kart": 1, "havale": 2, "eft": 2, "kapıda": 3, "nakit": 3}, "n": 3, "expected": {"kind": "value", "value": 1}}
+{"reader": "choice", "question": "Nasıl ödemek istersiniz: kredi kartı, havale yoksa kapıda ödeme mi?", "text": "kapıda nakit veririm", "keywords": {"kredi": 1, "kart": 1, "havale": 2, "eft": 2, "kapıda": 3, "nakit": 3}, "n": 3, "expected": {"kind": "value", "value": 3}}
+{"reader": "choice", "question": "Nasıl ödemek istersiniz: kredi kartı, havale yoksa kapıda ödeme mi?", "text": "kart yanımda değil havale yapayım", "keywords": {"kredi": 1, "kart": 1, "havale": 2, "eft": 2, "kapıda": 3, "nakit": 3}, "n": 3, "expected": {"kind": "value", "value": 2}}
+{"reader": "choice", "question": "Hangi bölümden randevu istiyorsunuz: dahiliye, göz, kulak burun boğaz ya da cildiye?", "text": "göz doktoruna görünecektim", "keywords": {"dahiliye": 1, "iç hastalık": 1, "göz": 2, "kulak": 3, "kbb": 3, "cildiye": 4, "cilt": 4}, "n": 4, "expected": {"kind": "value", "value": 2}}
+{"reader": "choice", "question": "Hangi bölümden randevu istiyorsunuz: dahiliye, göz, kulak burun boğaz ya da cildiye?", "text": "kulak burun boğaz", "keywords": {"dahiliye": 1, "iç hastalık": 1, "göz": 2, "kulak": 3, "kbb": 3, "cildiye": 4, "cilt": 4}, "n": 4, "expected": {"kind": "value", "value": 3}}
+{"reader": "choice", "question": "Hangi bölümden randevu istiyorsunuz: dahiliye, göz, kulak burun boğaz ya da cildiye?", "text": "dahiliye pardon cildiye olacaktı", "keywords": {"dahiliye": 1, "iç hastalık": 1, "göz": 2, "kulak": 3, "kbb": 3, "cildiye": 4, "cilt": 4}, "n": 4, "expected": {"kind": "value", "value": 4}}
+{"reader": "choice", "question": "Hangi işlemi yapmak istiyorsunuz? Bir, fatura ödeme. İki, arıza bildirme. Üç, abonelik iptali.", "text": "iki", "keywords": {"fatura": 1, "ödeme": 1, "arıza": 2, "abonelik": 3, "iptal": 3}, "n": 3, "expected": {"kind": "value", "value": 2}}
+{"reader": "choice", "question": "Hangi işlemi yapmak istiyorsunuz? Bir, fatura ödeme. İki, arıza bildirme. Üç, abonelik iptali.", "text": "birinci seçenek", "keywords": {"fatura": 1, "ödeme": 1, "arıza": 2, "abonelik": 3, "iptal": 3}, "n": 3, "expected": {"kind": "value", "value": 1}}
+{"reader": "choice", "question": "Hangi işlemi yapmak istiyorsunuz? Bir, fatura ödeme. İki, arıza bildirme. Üç, abonelik iptali.", "text": "aboneliğimi iptal ettirmek istiyorum taşınıyorum", "keywords": {"fatura": 1, "ödeme": 1, "arıza": 2, "abonelik": 3, "aboneliğ": 3, "iptal": 3}, "n": 3, "expected": {"kind": "value", "value": 3}}
+{"reader": "choice", "question": "Hangi sigortayla ilgileniyorsunuz: kasko, trafik, konut ya da sağlık?", "text": "Trafik sigortası.", "keywords": {"kasko": 1, "trafik": 2, "konut": 3, "ev": 3, "sağlık": 4}, "n": 4, "expected": {"kind": "value", "value": 2}}
+{"reader": "choice", "question": "Hangi sigortayla ilgileniyorsunuz: kasko, trafik, konut ya da sağlık?", "text": "evim için soruyorum", "keywords": {"kasko": 1, "trafik": 2, "konut": 3, "ev": 3, "sağlık": 4}, "n": 4, "expected": {"kind": "value", "value": 3}}
+{"reader": "choice", "question": "Hangi sigortayla ilgileniyorsunuz: kasko, trafik, konut ya da sağlık?", "text": "trafik var zaten kasko lazım", "keywords": {"kasko": 1, "trafik": 2, "konut": 3, "ev": 3, "sağlık": 4}, "n": 4, "expected": {"kind": "value", "value": 1}}
+{"reader": "choice", "question": "Teslimat nasıl olsun: eve teslim mi, şubeden teslim mi?", "text": "şubeden kendim alırım", "keywords": {"eve": 1, "adres": 1, "şube": 2}, "n": 2, "expected": {"kind": "value", "value": 2}}
+{"reader": "choice", "question": "Teslimat nasıl olsun: eve teslim mi, şubeden teslim mi?", "text": "ııı eve gelsin ya", "keywords": {"eve": 1, "adres": 1, "şube": 2}, "n": 2, "expected": {"kind": "value", "value": 1}}
+{"reader": "choice", "question": "İade nedeniniz nedir: beden uymadı, ürün kusurlu ya da yanlış ürün geldi?", "text": "küçük geldi bedeni olmadı", "keywords": {"beden": 1, "küçük": 1, "büyük": 1, "kusur": 2, "defolu": 2, "bozuk": 2, "yanlış": 3}, "n": 3, "expected": {"kind": "value", "value": 1}}
+{"reader": "choice", "question": "İade nedeniniz nedir: beden uymadı, ürün kusurlu ya da yanlış ürün geldi?", "text": "mavi söyledim siyah göndermişsiniz yanlış yani", "keywords": {"beden": 1, "küçük": 1, "büyük": 1, "kusur": 2, "defolu": 2, "bozuk": 2, "yanlış": 3}, "n": 3, "expected": {"kind": "value", "value": 3}}
+{"reader": "choice", "question": "Aracınız için hangi hizmeti istiyorsunuz: periyodik bakım, lastik değişimi ya da fren kontrolü?", "text": "frenlerden ses geliyor ona baktıracağım", "keywords": {"bakım": 1, "periyodik": 1, "lastik": 2, "fren": 3}, "n": 3, "expected": {"kind": "value", "value": 3}}
+{"reader": "choice", "question": "Aracınız için hangi hizmeti istiyorsunuz: periyodik bakım, lastik değişimi ya da fren kontrolü?", "text": "kışlık lastiklerimi taktıracağım", "keywords": {"bakım": 1, "periyodik": 1, "lastik": 2, "fren": 3}, "n": 3, "expected": {"kind": "value", "value": 2}}
+{"reader": "choice", "question": "Masanız nerede olsun: bahçe, teras yoksa salon mu?", "text": "hangisinde yer var", "keywords": {"bahçe": 1, "teras": 2, "salon": 3}, "n": 3, "expected": {"kind": "none"}}
+{"reader": "choice", "question": "Hangi odayı istersiniz: standart, deluxe ya da suit?", "text": "deluxe ile suitin farkı ne", "keywords": {"standart": 1, "deluxe": 2, "delüks": 2, "suit": 3, "süit": 3}, "n": 3, "expected": {"kind": "none"}}
+{"reader": "choice", "question": "Hangi bölümden randevu istiyorsunuz: dahiliye, göz, kulak burun boğaz ya da cildiye?", "text": "valla hangisine gitmem gerekiyor bilmiyorum", "keywords": {"dahiliye": 1, "iç hastalık": 1, "göz": 2, "kulak": 3, "kbb": 3, "cildiye": 4, "cilt": 4}, "n": 4, "expected": {"kind": "none"}}
+{"reader": "choice", "question": "Hangi işlemi yapmak istiyorsunuz? Bir, fatura ödeme. İki, arıza bildirme. Üç, abonelik iptali.", "text": "hiçbiri ben adres değiştirecektim", "keywords": {"fatura": 1, "ödeme": 1, "arıza": 2, "abonelik": 3, "iptal": 3}, "n": 3, "expected": {"kind": "none"}}
+{"reader": "choice", "question": "Hangi sigortayla ilgileniyorsunuz: kasko, trafik, konut ya da sağlık?", "text": "hem kasko hem trafik", "keywords": {"kasko": 1, "trafik": 2, "konut": 3, "ev": 3, "sağlık": 4}, "n": 4, "expected": {"kind": "none"}, "note": "two options chosen"}
+{"reader": "choice", "question": "Teslimat nasıl olsun: eve teslim mi, şubeden teslim mi?", "text": "fark etmez hangisi hızlıysa", "keywords": {"eve": 1, "adres": 1, "şube": 2}, "n": 2, "expected": {"kind": "none"}}
+{"reader": "choice", "question": "Aracınız için hangi hizmeti istiyorsunuz: periyodik bakım, lastik değişimi ya da fren kontrolü?", "text": "tekrar eder misiniz duyamadım", "keywords": {"bakım": 1, "periyodik": 1, "lastik": 2, "fren": 3}, "n": 3, "expected": {"kind": "none"}}
