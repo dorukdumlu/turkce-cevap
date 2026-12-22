@@ -95,6 +95,24 @@ version before that, written for the survey alone, got 180 right and 42 wrong on
 Some of the misses in both were fixed after the first run. Today's code gets 222 and 247 right, and that
 measures nothing.
 
+**Against Duckling.** [Duckling](https://github.com/facebook/duckling) has Turkish numbers and times, no yes/no and
+no choices. The same 100 number and time answers of `answers_r4.jsonl`, new to both, ours at `093c1e8`:
+
+| | right | re-ask | wrong value | best case |
+|---|---|---|---|---|
+| numbers (50), Duckling | 38 | 5 | 7 | 42 |
+| numbers (50), `parse_number` | 48 | 2 | 0 | |
+| times (50), Duckling | 24 | 19 | 7 | 24 |
+| times (50), `parse_time` | 48 | 1 | 1 | |
+
+Duckling finds numbers in a text and does not claim to know which one is the answer, so `bench/duckling.py` adds
+the glue: one value is the answer, two rising neighbours are a range. "Best case" counts an answer as right when the
+value is anywhere in its output, which no glue can beat. Its numbers are good ("iki buçuk milyon"). What it
+misses is case endings ("üçte", "seksen bine"), "buçuk" and "çeyrek" in times, and a scale word shared by two
+numbers ("beş altı bin"). The labels follow this package's contract, for example a bound is `none`, which
+favours it; best case on the 78 answers that do hold a value is 35 of 39 numbers and 13 of 39 times.
+Use Duckling when you need dates, durations or other languages: this package has none.
+
 **The survey.** 720 answers in two sets, both used for development since:
 
 | set | right | re-ask (one more turn) | wrong value |
@@ -111,6 +129,7 @@ Four round 1 labels were changed in an audit, each with the reason in its `note`
 python -X utf8 eval/run_domains.py --show all
 python -X utf8 eval/run_domains.py --no-question
 python -X utf8 eval/run_domains.py --data data/answers_r3.jsonl
+python -X utf8 bench/duckling.py             # needs a local Duckling, see the file
 python -X utf8 eval/run_answers.py --show none
 python -X utf8 eval/run_answers.py --data data/answers_r2.jsonl --show none
 ```
