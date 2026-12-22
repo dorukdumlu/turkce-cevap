@@ -19,9 +19,11 @@ from turkce_cevap import Parsed, parse_choice, parse_number, parse_time, parse_y
 READERS = {"number": parse_number, "time": parse_time, "yes_no": parse_yes_no}
 
 
-def read(row: dict) -> Parsed:
+def read(row: dict, no_question: bool = False) -> Parsed:
     if row["reader"] == "choice":
         return parse_choice(row["text"], row["keywords"], row["n"])
+    if row["reader"] == "yes_no" and not no_question:
+        return parse_yes_no(row["text"], question=row["question"])
     return READERS[row["reader"]](row["text"])
 
 
@@ -37,11 +39,12 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=str(ROOT / "data/answers_r3.jsonl"))
     ap.add_argument("--show", choices=("wrong", "all", "none"), default="none")
+    ap.add_argument("--no-question", action="store_true", help="read yes and no without the question")
     args = ap.parse_args()
     rows = [json.loads(x) for x in Path(args.data).read_text(encoding="utf-8").splitlines() if x.strip()]
     counts: Counter = Counter()
     for r in rows:
-        got = read(r)
+        got = read(r, args.no_question)
         o = outcome(r["expected"], got)
         counts[r["reader"], o] += 1
         counts["all", o] += 1

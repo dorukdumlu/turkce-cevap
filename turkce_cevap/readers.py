@@ -11,6 +11,7 @@ import re
 from dataclasses import dataclass
 
 from .numbers import TENS, UNITS
+from .echo import UNDECIDED, echoed_answer
 
 UNIT_VALUES = {w: i for i, w in enumerate(UNITS)}
 TEN_VALUES = {w: i * 10 for i, w in enumerate(TENS) if w}
@@ -676,12 +677,27 @@ def parse_time(text: str) -> Parsed:
     return Parsed("value", (hour % 24, minute))
 
 
-def parse_yes_no(text: str, yes: frozenset[str] = frozenset(), no: frozenset[str] = frozenset()) -> Parsed:
+def parse_yes_no(
+    text: str, yes: frozenset[str] = frozenset(), no: frozenset[str] = frozenset(), question: str = ""
+) -> Parsed:
     """True/False. A negation wins: 'doğru değil' is no; 'neden olmasın' is yes.
 
     yes / no: more words for the question asked ("başlayalım" after "shall we start?").
+    question: the bot's question as it was asked. Turkish answers with its verb: "Kargonuz
+    ulaştı mı?" "Ulaştı." With it that is a yes, and "ulaşmadı" a no.
     """
     low = tr_lower(text)
+    if question:
+        plain = parse_yes_no(text, yes, no)
+        outright = {"evet", "hayır", "yok", "yo", "tamam", "aynen", *yes, *no} & set(tokenize(low))
+        if plain.ok and outright:
+            return plain
+        echo = echoed_answer(tokenize(tr_lower(question)), tokenize(low))
+        if echo is None:
+            return plain
+        if echo == UNDECIDED or any(t.startswith(DONT_KNOW) for t in tokenize(low)) or UNDECIDED_RE.search(low):
+            return NONE
+        return Parsed("value", echo)
     if any(p in low for p in YES_PHRASES):
         return Parsed("value", True)
     unsure = UNDECIDED_RE.search(low) is not None
