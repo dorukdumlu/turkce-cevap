@@ -15,36 +15,58 @@ from .numbers import TENS, UNITS
 UNIT_VALUES = {w: i for i, w in enumerate(UNITS)}
 TEN_VALUES = {w: i * 10 for i, w in enumerate(TENS) if w}
 WORD_VALUES = {**UNIT_VALUES, **TEN_VALUES}
+SCALES = {"yüz": 100, "bin": 1000, "milyon": 10**6, "milyar": 10**9}
 
 # Case endings a number word takes in these answers: "beşi", "dokuza", "üçte", "ikiden".
 # Possessive "-si" is left out on purpose: "ikisi" is "the two of them", not 2.
 NUMBER_SUFFIXES = {
     "", "i", "ı", "u", "ü", "yi", "yı", "yu", "yü", "e", "a", "ye", "ya",
     "de", "da", "te", "ta", "den", "dan", "ten", "tan",
+    "le", "la", "yle", "yla", "lik", "lık", "luk", "lük",
 }
+ABLATIVE = ("den", "dan", "ten", "tan")
+# "ikimiz", "üçümüz": the two, three of us
+OF_US = ("miz", "mız", "imiz", "ımız", "umuz", "ümüz")
+# "bir" before these is not 1: "bir dakika" (wait), "bir daha", "bir şey", "bir bakayım"
+AFTER_ARTICLE = ("şey", "dakika", "saniye", "sn", "dk", "sürü", "miktar", "türlü", "süre")
+AFTER_ARTICLE_EXACT = ("daha", "de", "da", "an", "ara")
 # "on" + one of these is also the pronoun "o": onu, ona, onun, onda, ondan, onlar, onları...
 PRONOUN_ON_SUFFIXES = {"u", "a", "un", "da", "dan", "la", "lar", "ları", "lara", "ların", "unla", "nu"}
 
 YES_WORDS = frozenset({
     "evet", "evt", "he", "hı", "hıhı", "hıhım", "hım", "tamam", "olur", "peki", "aynen",
     "doğru", "tabii", "tabi", "elbette", "onaylıyorum", "olabilir",
-    "kesinlikle", "ok", "okay", "okey", "yes", "yeah", "yep", "sure",
+    "kesinlikle", "tamamdır", "doğrudur", "olurum", "olsun", "sevinirim", "istiyorum", "istiyoruz", "isterim",
+    "isteriz", "kabul", "uygun", "uygundur", "müsaitim", "müsaidim", "hazırım",
+    "benim", "ok", "okay", "okey", "yes", "yeah", "yep", "sure",
 })
 NO_WORDS = frozenset({
     "hayır", "hayir", "yok", "yanlış", "istemiyorum", "istemem", "değil", "olmaz", "yo",
-    "no", "nope",
+    "sanmam", "gerekmez", "kalsın", "vazgeçtim", "cık", "no", "nope",
 })
-YES_PHRASES = ("neden olmasın", "niye olmasın", "why not")
+# A yes only when nothing else was said: "yok, sonra yapalım" stays a no
+WEAK_YES = frozenset({"yapalım", "alalım", "alayım"})
+YES_PHRASES = ("neden olmasın", "niye olmasın", "olmaz mı", "olmaz olur mu", "yanlış değil", "why not")
+# "sorun yok", "bence sakıncası yok": no objection
+NO_OBJECTION_RE = re.compile(r"\b(?:sorun|sıkıntı|problem|mahsur|sakınca|itiraz|engel)\w* yok\b")
+UNDECIDED_RE = re.compile(r"\b(?:fikrim|bilgim|haberim) yok\b|\bemin değil")
+# "almayayım", "istemiyoruz", "aramayın"; not every "-miyorum": "ben çay içmiyorum" answers something else
+NEGATED_VERB_RE = re.compile(
+    r"(?:^(?:iste|et|onayla|san|yap|kullan|gerek|ihtiyaç)m[ıiuü]yor(?:um|uz)?|m[ae]y[ae]y[ıi]m|m[ae]y[ae]l[ıi]m|m[ae]y[ıi]n|m[ae]s[ıi]n(?:lar|ler)?)$"
+)
+NOT_A_NO = ("bil", "hatırla", "anla", "duy", "emin", "çıkara")
+PERMISSION_RE = re.compile(r"[ae]bilirsin(?:iz)?$")
 
 # "dört yok yok beş", "üç, hayır pardon dört", "bir iki bardak, yok aslında üç": the value
 # is what comes after the last correction marker.
 CORRECTION_RE = re.compile(
-    r"\b(?:yok yok|yok aslında|hayır|pardon|aslında|yanlış söyledim|düzeltiyorum|yok|değil|şimdi)\b"
+    r"\b(?:yok yok|yok aslında|hayır|pardon|aslında|yanlış söyledim|düzeltiyorum|daha doğrusu|"
+    r"özür dilerim|yok|değil|şimdi)\b"
 )
 
 DAY_PARTS = ("sabah", "öğle", "öğlen", "ikindi", "akşam", "gece")
 
-TOKEN_RE = re.compile(r"\d+(?:[:.,]\d+)?|[a-zçğıöşüâîû]+")
+TOKEN_RE = re.compile(r"\d+(?:[:.,]\d+)*|[a-zçğıöşüâîû]+")
 
 
 def tr_lower(text: str) -> str:
@@ -90,22 +112,49 @@ class _Hit:
     ambiguous: bool
     first: int
     last: int
+    scales: tuple[int, ...] = ()  # "altı yüz bin" -> (100, 1000)
+    lead: float = 0  # the number before the first scale word: 6
 
 
-def _word_number(tok: str) -> tuple[int, str, bool] | None:
-    """(value, 'tens'|'units', closed) for a number token, None otherwise.
+def _split_number_word(tok: str) -> tuple[str, bool] | None:
+    """(number word, closed) for a number token, None otherwise.
 
     closed = the word had a suffix, so it ends the number ("onu" cannot be followed by "beş").
     """
-    if tok in WORD_VALUES:
-        return WORD_VALUES[tok], ("tens" if tok in TEN_VALUES else "units"), False
-    if tok.startswith("dörd") and tok[4:] in NUMBER_SUFFIXES:
-        return 4, "units", True
-    for stem in sorted(WORD_VALUES, key=len, reverse=True):
+    if tok in WORD_VALUES or tok in SCALES:
+        return tok, False
+    if tok.startswith("dörd") and (tok[4:] in NUMBER_SUFFIXES or tok[4:] in OF_US):
+        return "dört", True
+    for stem in _STEMS:
         if tok.startswith(stem):
             rest = tok[len(stem):]
-            if rest in NUMBER_SUFFIXES or (stem == "on" and rest in PRONOUN_ON_SUFFIXES):
-                return WORD_VALUES[stem], ("tens" if stem in TEN_VALUES else "units"), True
+            if (
+                rest in NUMBER_SUFFIXES
+                or (stem == "on" and rest in PRONOUN_ON_SUFFIXES)
+                or (stem in UNIT_VALUES and rest in OF_US)
+            ):
+                return stem, True
+    return None
+
+
+_STEMS = sorted([*WORD_VALUES, *SCALES], key=len, reverse=True)
+
+
+def _digits(tok: str) -> float | None:
+    """'1.500' -> 1500, '2.450,75' -> 2450.75, '3,5' -> 3.5; None for a clock or a phone number."""
+    if ":" in tok or not tok[0].isdigit():
+        return None
+    if re.fullmatch(r"\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?", tok):
+        return float(tok.replace(".", "").replace(",", "."))
+    if re.fullmatch(r"\d{1,3}(?:,\d{3})+", tok):
+        return float(tok.replace(",", ""))
+    clock = re.fullmatch(r"(\d{1,2})\.([0-5]\d)", tok)
+    if clock and int(clock[1]) <= 24:
+        return None  # "15.20": a clock, or "on beş yirmi"
+    if re.fullmatch(r"\d+[.,]\d{1,2}", tok):
+        return float(tok.replace(",", "."))
+    if re.fullmatch(r"\d{1,9}", tok):
+        return float(tok)
     return None
 
 
@@ -118,47 +167,123 @@ def _is_pronoun_on(tok: str, onda_is_ten: bool) -> bool:
     return rest in PRONOUN_ON_SUFFIXES
 
 
+def _is_article(tokens: list[str], i: int, onda_is_ten: bool = False) -> bool:
+    """'bir' that does not count anything: 'bir dakika', 'bir daha', 'bir bakayım', 'bir beş yüz'."""
+    if tokens[i] != "bir" or i + 1 == len(tokens):
+        return False
+    nxt = tokens[i + 1]
+    if nxt in ("de", "da") and (onda_is_ten or i + 2 == len(tokens)):
+        return False  # a recognizer's "birde"
+    if nxt.startswith(AFTER_ARTICLE) or nxt in AFTER_ARTICLE_EXACT:
+        return True
+    if re.search(r"(?:[ae]y[ıi]m|[ae]l[ıi]m)$", nxt):
+        return True
+    word = _split_number_word(nxt)  # "bir beş altı kişi": "about"; "bir iki" is a range
+    return word is not None and word[0] not in ("iki", *SCALES)
+
+
 def number_hits(tokens: list[str], onda_is_ten: bool = False) -> list[_Hit]:
-    """Numbers in a token list: tens + units are joined ('on beş' = 15), 'buçuk' adds a half."""
+    """The numbers in a token list: 'on beş' = 15, 'iki bin beş yüz' = 2500, '150 bin' = 150000,
+    'iki buçuk milyon' = 2500000, 'dokuz nokta beş' = 9.5. 'altı yedi yüz' is 600 and 700."""
     hits: list[_Hit] = []
     i = 0
     while i < len(tokens):
-        tok = tokens[i]
-        if re.fullmatch(r"\d+", tok):
-            if i + 1 < len(tokens) and tokens[i + 1].startswith("buçu"):
-                hits.append(_Hit(int(tok) + 0.5, False, i, i + 1))
-                i += 2
-                continue
-            hits.append(_Hit(int(tok), False, i, i))
+        hit = None if _is_article(tokens, i, onda_is_ten) else _read_number(tokens, i, onda_is_ten)
+        if hit is None:
             i += 1
             continue
-        m = re.fullmatch(r"(\d+)[.,](\d+)", tok)
-        if m and m.group(2) == "5":
-            hits.append(_Hit(int(m.group(1)) + 0.5, False, i, i))
-            i += 1
-            continue
-        if tok == "yarım":
-            hits.append(_Hit(0.5, False, i, i))
-            i += 1
-            continue
-        word = _word_number(tok)
-        if word is None or (tok == "bir" and i + 1 < len(tokens) and tokens[i + 1].startswith("şey")):
-            i += 1  # "bir şey" is "something", not 1
-            continue
-        value, slot, closed = word
-        hit = _Hit(value, _is_pronoun_on(tok, onda_is_ten), i, i)
-        if slot == "tens" and not closed and i + 1 < len(tokens):
-            nxt = _word_number(tokens[i + 1])
-            if nxt and nxt[1] == "units" and nxt[0] != 0:
-                hit.value += nxt[0]
-                hit.last = i + 1
-        j = hit.last + 1
-        if j < len(tokens) and tokens[j].startswith("buçuk"):
-            hit.value += 0.5
-            hit.last = j
         hits.append(hit)
         i = hit.last + 1
+    for a, b in zip(hits, hits[1:]):
+        # "altı yedi yüz", "yirmi otuz bin": the scale word belongs to both
+        if a.last + 1 == b.first and not a.scales and not a.ambiguous and 0 < a.value < b.value:
+            factor = 1
+            for scale in reversed(b.scales):
+                if a.value * factor * scale < b.value:
+                    factor *= scale
+            if a.value < b.lead or a.value >= 100:
+                a.value *= factor
     return hits
+
+
+def _read_number(tokens: list[str], i: int, onda_is_ten: bool) -> _Hit | None:
+    """The number that starts at token i, as long as it goes on; None if none starts there."""
+    if tokens[i] == "yüzde":
+        return None  # "yüzde yirmi": the number is 20
+    if i and tokens[i].startswith("yüz") and tokens[i - 1] in ("o", "bu", "şu"):
+        return None  # "o yüzden": therefore
+    total = 0.0  # finished groups: the "iki bin" of "iki bin beş yüz"
+    group = 0.0  # the group being read, below 1000 or with a half
+    free = 1000  # the next word in the group must be worth less than this
+    ceiling = 10**12  # the next scale word must be worth less than this
+    scales: list[int] = []
+    lead = 0.0
+    ambiguous = False
+    j = i
+    while j < len(tokens):
+        tok = tokens[j]
+        digits = _digits(tok)
+        closed = False
+        if digits is not None:
+            if j > i and (free < 1000 or digits >= ceiling or digits != int(digits)):
+                break
+            group, free = digits, 0
+        elif tok == "yarım" and j == i:
+            group, free = 0.5, 0
+        elif tok.startswith("buçu") and j > i and group and group == int(group):
+            group, free = group + 0.5, 0
+            closed = tok != "buçuk"
+        elif tok == "düzine" and j > i and not total:
+            group, free, closed = group * 12, 0, True
+        elif tok in ("nokta", "virgül") and j > i and group == int(group):
+            after = _read_number(tokens, j + 1, onda_is_ten) if j + 1 < len(tokens) else None
+            if after is None or not 0 < after.value < 100 or after.value != int(after.value):
+                break
+            group += after.value / (10 if after.value < 10 else 100)
+            free, j = 0, after.last
+        else:
+            word = _split_number_word(tok)
+            if word is None:
+                break
+            stem, closed = word
+            if stem == "yüz":
+                if group not in range(10) or (j > i and group == 0 and free < 1000):
+                    break
+                if not scales:
+                    lead = group or 1
+                group, free = (group or 1) * 100, 100
+                scales.append(100)
+            elif stem in SCALES:
+                scale = SCALES[stem]
+                if scale >= ceiling or (not group and stem != "bin" and j > i):
+                    break
+                if not scales:
+                    lead = group or 1
+                total, group, free, ceiling = total + (group or 1) * scale, 0.0, 1000, scale
+                scales.append(scale)
+            else:
+                value = WORD_VALUES[stem]
+                if j > i and value == 0:
+                    break
+                size = 10 if value < 10 else 100
+                ahead = SCALES.get(tokens[j + 1]) if j + 1 < len(tokens) else None
+                if j > i and total and ahead and ahead >= ceiling:
+                    break  # "bin iki bin": 1000 to 2000
+                if size > free:
+                    break
+                if j > i and value < 10 and group >= 100 and tokens[j + 1 : j + 2] == ["yüz"]:
+                    break  # "yüz elli iki yüz": 150 to 200
+                ambiguous = _is_pronoun_on(tok, onda_is_ten) and j == i
+                group, free = group + value, (10 if value >= 10 else 0)
+                if value == 0:
+                    closed = True
+        j += 1
+        if closed:
+            break
+    if j == i:
+        return None
+    value = round(total + group, 2)
+    return _Hit(value, ambiguous, i, j - 1, tuple(scales), lead)
 
 
 def _resolve(hits: list[_Hit]) -> list[_Hit] | None:
@@ -176,14 +301,70 @@ def _whole(x: float) -> float | int:
     return int(x) if x == int(x) else x
 
 
+# Words that may stand between the two ends of a range: "iki ya da üç", "beş belki altı"
+RANGE_LINKS = frozenset({
+    "ile", "ila", "ya", "yada", "veya", "da", "de", "belki", "bazen", "bilemedin", "bilemediniz", "hadi",
+    "en", "olmadı", "mi", "mı", "mu", "mü", "falan", "filan", "yani", "hatta", "ve", "ıı", "ııı", "şey", "civarı", "gibi",
+})
+BOUND_WORDS = (
+    "fazla", "fazlası", "üstü", "üzeri", "geçmez", "geçmesin", "aşmaz", "aşmasın", "minimum", "maksimum",
+    "altında", "üstünde", "üzerinde",
+)
+DONT_KNOW = ("bilmiyor", "bilmem", "bilemem", "bilemiyor", "bilmedi", "hatırlamıyor", "düşünmedi", "fikrim")
+
+
+def _with_number(text: str) -> str:
+    """after_correction, unless the correction has no number: 'dört kişi, yok bebek gelmiyor'."""
+    low = tr_lower(text)
+    rest = after_correction(text)
+    if rest == low or number_hits(tokenize(rest)) or "hiç" in rest:
+        return rest
+    before = low[: len(low) - len(rest)]
+    marker = tokenize(before)[-1]
+    if marker == "değil" or before.rstrip(" ,.").endswith("yok yok") or any(t.startswith(DONT_KNOW) for t in tokenize(rest)):
+        return rest
+    return before if number_hits(tokenize(before)) else rest
+
+
+def _is_bound(tokens: list[str], hits: list[_Hit]) -> bool:
+    """'en az beş', 'beşten fazla', 'yüze kadar': a limit, not the amount."""
+    if any(t in BOUND_WORDS for t in tokens):
+        return True
+    for a, b in zip(tokens, tokens[1:]):
+        if a == "en" and b in ("az", "çok", "azından", "azı"):
+            return True
+        if a.endswith(ABLATIVE) and b in ("az", "çok"):
+            return True
+        if b == "kadar" and a in ("e", "a", "ye", "ya"):  # "5'e kadar"
+            return True
+    for h in hits:
+        end = tokens[h.last]
+        word = _split_number_word(end)
+        if tokens[h.last + 1 : h.last + 2] == ["kadar"] and word and end != word[0] and end[-1] in "ae":
+            return True
+    return False
+
+
+def _is_range(tokens: list[str], first: _Hit, last: _Hit) -> bool:
+    """Two numbers of the same thing: 'iki üç kişi', 'iki kişi üç kişi', not 'bir oda iki kişi'."""
+    if any(t.startswith("aras") for t in tokens):
+        return True
+    between = [t for t in tokens[first.last + 1 : last.first] if t not in RANGE_LINKS and _digits(t) is None]
+    between = [t for t in between if _split_number_word(t) is None]
+    after = tokens[last.last + 1 :]
+    return not between or not after or between[0] == after[0]
+
+
 def parse_number(text: str, zero_stems: tuple[str, ...] = (), reject_stems: tuple[str, ...] = ()) -> Parsed:
-    """An amount: 'on beş' -> 15, 'iki üç bardak' -> 2..3, 'hiç' -> 0, 'bir buçuk' -> 1.5.
+    """An amount: 'on beş' -> 15, 'iki bin beş yüz' -> 2500, '150 bin' -> 150000, 'bir buçuk' -> 1.5,
+    'iki üç bardak' -> 2..3, 'altı yedi yüz lira' -> 600..700, 'hiç' -> 0. A bound ('en az beş'),
+    two different things ('iki oda beş kişi') and a phone number are none.
 
     zero_stems: word starts that mean none without a number, for the question asked
     ("içmem" when the question is cups a day). reject_stems: word starts that make the answer
     a different unit than the one asked for ("hafta" when the question is per day).
     """
-    low = after_correction(text)
+    low = _with_number(text)
     negated = any(t.startswith(zero_stems) for t in tokenize(low)) if zero_stems else False
     if re.search(r"\bbazen\b", low) and re.search(r"\bhiç\b", low):
         return NONE  # "bazen hiç içmiyorum": some days none, so no daily number
@@ -191,16 +372,20 @@ def parse_number(text: str, zero_stems: tuple[str, ...] = (), reject_stems: tupl
     tokens = tokenize(low)
     if reject_stems and any(t.startswith(reject_stems) for t in tokens):
         return NONE  # another unit than the one asked for
-    after_ablative = any(
-        t == "az" and k > 0 and tokens[k - 1].endswith(("den", "dan", "ten", "tan"))
-        for k, t in enumerate(tokens)
-    )
-    if after_ablative or any(t in ("fazla", "fazlası", "üstü", "üzeri", "geçmez", "aşmaz") for t in tokens):
-        return NONE  # only a bound
-    if any(t.startswith("hiç") for t in tokens) or ("bile" in tokens and negated):
-        return Parsed("value", 0)
     hits = number_hits(tokens)
+    if _is_bound(tokens, hits):
+        return NONE
+    if any(re.fullmatch(r"0\d+|\d{10,}", t) for t in tokens):
+        return NONE  # a phone or customer number
+    if any(t.startswith("hiç") for t in tokens) or ("bile" in tokens and negated):
+        if re.search(r"\bhiç (?:olmazsa|değilse|yoktan)\b", low):
+            return NONE  # "at least"
+        if any(t.startswith(DONT_KNOW) for t in tokens):
+            return NONE  # "hiç bilmiyorum"
+        return Parsed("value", 0)
     if not hits:
+        if "tek" in tokens:
+            return Parsed("value", 1)
         if negated:
             return Parsed("value", 0)
         return NONE
@@ -217,10 +402,14 @@ def parse_number(text: str, zero_stems: tuple[str, ...] = (), reject_stems: tupl
     parts = [t for t in tokens if t.startswith(DAY_PARTS)]
     if len(parts) >= 2 and len(hits) == len(parts):
         return Parsed("value", _whole(sum(h.value for h in hits)))
-    if len(hits) >= 2 and hits[-1].value > hits[0].value:
+    if len(hits) > 3 or (len(hits) >= 2 and hits[0].value == 0 and hits[1].value > 1):
+        return NONE  # digits read out one after another
+    if len(hits) >= 2 and hits[-1].value > hits[0].value and _is_range(tokens, hits[0], hits[-1]):
         return Parsed("range", _whole(hits[0].value), _whole(hits[-1].value))
-    if len(hits) >= 2:
+    if len({h.value for h in hits}) >= 2:
         return NONE
+    if hits[0].first and tokens[hits[0].first - 1] == "eksi":
+        return Parsed("value", _whole(-hits[0].value))
     return Parsed("value", _whole(hits[0].value))
 
 
@@ -284,7 +473,8 @@ def parse_choice(text: str, keywords: dict[str, int], n: int) -> Parsed:
                 found.add(k)
     if not found and any(t in ("de", "da") for t in tokens):
         return NONE  # "dördü de": all four
-    if not found and len(tokens) <= 3:  # a bare number: "üç", "bence üç", "iki numara"
+    numbered = any(t.startswith("numara") for t in tokens)
+    if not found and (len(tokens) <= 3 or numbered):  # "üç", "bence üç", "iki numaralı olan olsun"
         for hit in number_hits(tokens):
             if hit.value in range(1, n + 1) and not hit.ambiguous:
                 found.add(int(hit.value))
@@ -295,8 +485,8 @@ def parse_choice(text: str, keywords: dict[str, int], n: int) -> Parsed:
 
 def _hour_minute_from_relative(tokens: list[str], hits: list[_Hit]) -> tuple[int, int] | None:
     """'üçü çeyrek geçe' = 3:15, 'dörde çeyrek var' = 3:45, 'altıya on var' = 5:50."""
-    past = "geçe" in tokens
-    to = "var" in tokens
+    past = any(t in ("geçe", "geçiyor", "geçerken") for t in tokens)
+    to = "var" in tokens or "kala" in tokens
     if not (past or to) or not hits:
         return None
     hour = int(hits[0].value)
@@ -347,9 +537,64 @@ def parse_day_parts(text: str) -> Parsed:
     return Parsed("value", sorted(found, key=order.index))
 
 
+MONTHS = (
+    "ocak", "şubat", "mart", "nisan", "mayıs", "haziran", "temmuz", "ağustos", "eylül", "ekim", "kasım", "aralık",
+)
+POSSESSIVE_RE = re.compile(r"(?:s?[iıuü])(?:n?[dt][ea])?$")
+
+
+def _drop_durations_and_dates(tokens: list[str]) -> list[str]:
+    """Tokens without the numbers that are not hours: 'üç gün sonra', 'yarım saat', 'on beş mart',
+    'ayın yirmisi'. 'sabahın yedisinde' becomes 'sabah yedi'."""
+    out = list(tokens)
+    for k in range(1, len(out)):
+        if out[k - 1].endswith(("ın", "in", "un", "ün")) and _split_number_word(out[k]) is None:
+            stem = POSSESSIVE_RE.sub("", out[k])
+            stem = "dört" if stem == "dörd" else stem
+            if stem in WORD_VALUES:
+                out[k] = stem
+    relative = any(t in ("var", "kala", "geçe", "geçiyor", "geçerken") for t in out)
+    drop: set[int] = set()
+    for h in number_hits(out, onda_is_ten=True):
+        span = range(h.first, h.last + 1)
+        nxt = out[h.last + 1] if h.last + 1 < len(out) else ""
+        before = out[h.first - 1] if h.first else ""
+        if nxt.startswith(("gün", "hafta", *MONTHS)) or nxt in ("ay", "aya", "ayda", "yıl", "kişi", "kişilik"):
+            drop.update(span)
+        elif nxt.startswith(("dakika", "dk")) and not relative:
+            drop.update(span)
+        elif re.fullmatch(r"saat(?:e|te|lik|liğine|i)?", nxt) and before != "saat":
+            following = out[h.last + 2] if h.last + 2 < len(out) else ""
+            if _split_number_word(following) is None and not following[:1].isdigit():
+                drop.update(span)
+        elif before == "ayın" or before.startswith(MONTHS):
+            drop.update(span)
+    return [t for k, t in enumerate(out) if k not in drop]
+
+
+def _is_time_bound(tokens: list[str]) -> bool:
+    """'altıdan sonra', "5'ten önce", 'beşe kadar', 'üçle beş arası': a limit or a window."""
+    if any(t.startswith("aras") for t in tokens):
+        return True
+    for a, b in zip(tokens, tokens[1:]):
+        word = _split_number_word(a)
+        suffixed = a in (*ABLATIVE, "e", "a", "ye", "ya") or (word is not None and a != word[0])
+        if a.endswith(ABLATIVE) and suffixed and b.startswith(("sonra", "önce", "itibaren", "beri", "erken", "geç")):
+            return True
+        if suffixed and a[-1] in "ae" and not a.endswith(("de", "da", "te", "ta")) and b == "kadar":
+            return True
+        if a == "en" and b in ("geç", "erken"):
+            return True
+    return False
+
+
 def parse_time(text: str) -> Parsed:
-    """A clock time as (hour, minute): 'öğleden sonra üçte' -> (15, 0), '14:45' -> (14, 45)."""
-    low = after_correction(text)
+    """A clock time as (hour, minute): 'öğleden sonra üçte' -> (15, 0), '14:45' -> (14, 45).
+    A duration ('iki saat sonra'), a window and a bound ('altıdan sonra') are none."""
+    low = _with_number(text)
+    if _is_time_bound(tokenize(low)):
+        return NONE
+    low = re.sub(r"(?<![\d.:])([01]\d|2[0-3])([0-5]\d)(?![\d.:])", r"\1:\2", low)  # "1430"
     clock = None
     m = re.search(r"\b(\d{1,2})[:.](\d{2})\b", low)
     if len(re.findall(r"\b\d{1,2}[:.]\d{2}\b", low)) > 1:
@@ -360,12 +605,18 @@ def parse_time(text: str) -> Parsed:
             return NONE
         clock = (h, mi)
         low = low[: m.start()] + " " + low[m.end():]
-    tokens = tokenize(low)
+    tokens = _drop_durations_and_dates(tokenize(low))
     parts = {t for t in tokens if t.startswith(DAY_PARTS)}
     hits = [h for h in number_hits(tokens, onda_is_ten=True) if not h.ambiguous]
     if len({p[:4] for p in parts}) >= 2 and len(hits) >= 2:
         return NONE  # "sabah yedi akşam yedi": two times
-    if len(hits) >= 2 and ("veya" in tokens or "ya" in tokens or "yoksa" in tokens):
+    for k, h in enumerate(hits):  # "yarın iki kişi, saat sekizde": the number after "saat"
+        if not clock and k and tokens[h.first - 1] in ("saat", "saati", "saatte"):
+            hits = hits[k:]
+            break
+    while len(hits) >= 2 and hits[0].value == 0 and hits[1].first == hits[0].last + 1:
+        hits = hits[1:]  # "sıfır sekiz otuz"
+    if len(hits) >= 2 and any(t in ("veya", "ya", "yada", "yoksa", "olmazsa") for t in tokens):
         return NONE  # "dokuz buçuk ya da on": two candidates
     later = any(t.startswith(("akşam", "ikindi")) or t == "pm" for t in tokens) or (
         any(t.startswith("öğleden") for t in tokens) and "sonra" in tokens
@@ -401,8 +652,15 @@ def parse_time(text: str) -> Parsed:
         minute = 30 if first.value != hour else 0
         if not 0 <= hour <= 24:
             return NONE
-        if minute == 0 and len(hits) > 1 and hits[1].first == first.last + 1:
+        zero = len(hits) > 2 and hits[1].value == 0 and hits[2].first == hits[1].last + 1
+        if minute == 0 and zero and hits[1].first == first.last + 1:
+            minute = int(hits[2].value)  # "sekiz sıfır beş"
+            if minute > 9:
+                return NONE
+        elif minute == 0 and len(hits) > 1 and hits[1].first == first.last + 1:
             nxt = hits[1].value
+            if nxt == hour + 1 and any(t in ("gibi", "civarı", "civarında", "falan") for t in tokens):
+                return NONE  # "dokuz on gibi": nine or ten
             if nxt != int(nxt) or not 10 <= nxt <= 59:
                 return NONE  # "yedi sekiz gibi": two hours, not 7:08
             minute = int(nxt)
@@ -421,18 +679,35 @@ def parse_yes_no(text: str, yes: frozenset[str] = frozenset(), no: frozenset[str
     low = tr_lower(text)
     if any(p in low for p in YES_PHRASES):
         return Parsed("value", True)
+    unsure = UNDECIDED_RE.search(low) is not None
+    low = NO_OBJECTION_RE.sub("tamam", UNDECIDED_RE.sub(" ", low))
+    tokens = tokenize(low)
+    if tokens and set(tokens) == {"var"}:
+        return Parsed("value", True)
     last = None
+    plain = False  # an outright yes or no, not only "olur" or a verb
     prev = ""
-    for t in tokenize(low):
-        if t.startswith("değil"):
+    for t, following in zip(tokens, [*tokens[1:], ""]):
+        asked = following in ("mı", "mi", "mu", "mü", "mıyım", "miyim", "musunuz", "misiniz")
+        if asked and t not in yes and t not in no:
+            pass  # "doğru mu anladım", "öyle değil mi": a question
+        elif t.startswith("değil"):
             if last is True or prev in ("müsait", "uygun", "hazır", "şimdi"):
                 last = False
         elif t in NO_WORDS or t in no:
-            last = False
+            last, plain = False, plain or t in ("hayır", "yok", "yo")
         elif t in YES_WORDS or t in yes:
+            last, plain = True, plain or t in ("evet", "tamam", "aynen")
+        elif t.startswith(DONT_KNOW):
+            unsure = True
+        elif NEGATED_VERB_RE.search(t) and not t.startswith(NOT_A_NO):
+            last = False
+        elif (t in WEAK_YES or PERMISSION_RE.search(t)) and last is None and "sonra" not in tokens:
             last = True
         prev = t
-    return NONE if last is None else Parsed("value", last)
+    if last is None or (unsure and not plain):
+        return NONE
+    return Parsed("value", last)
 
 
 def _squeeze(tok: str) -> str:

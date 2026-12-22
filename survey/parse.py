@@ -51,7 +51,10 @@ def parse_count(text: str) -> Parsed:
             return Parsed("range", 0, rest.value)
         if rest.kind == "range":
             return Parsed("range", 0, rest.high)
-    return parse_number(text, **kwargs)
+    count = parse_number(text, **kwargs)
+    if count.kind == "value" and count.value * 2 != int(count.value * 2):
+        return NONE  # "9.3" is a recognizer's mistake: cups come whole or half
+    return count
 
 
 ITEMS = {1: "siyah çay", 2: "yeşil çay", 3: "bitki çayı", 4: "kahve"}
