@@ -1,0 +1,300 @@
+{"step": "consent", "text": "evet başlayalım", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "olur", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "evet başlıyalım", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "tabii buyrun", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "hayır şu an müsait değilim", "expected": {"kind": "value", "value": false}}
+{"step": "consent", "text": "ııı şey yani olur heralde", "expected": {"kind": "value", "value": true}, "note": "hesitant, but the only content word is olur"}
+{"step": "consent", "text": "sonra", "expected": {"kind": "value", "value": false}}
+{"step": "consent", "text": "ne anketi bu", "expected": {"kind": "none"}}
+{"step": "consent", "text": "evet yok yok vazgeçtim", "expected": {"kind": "value", "value": false}}
+{"step": "consent", "text": "yok ya istemiyorum", "expected": {"kind": "value", "value": false}}
+{"step": "consent", "text": "tamam", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "ok let's go", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "no thanks", "expected": {"kind": "value", "value": false}}
+{"step": "consent", "text": "hayır yani evet evet başlayalım", "expected": {"kind": "value", "value": true}, "note": "self-correction, ends on yes"}
+{"step": "consent", "text": "kaç dakika sürecek", "expected": {"kind": "none"}}
+{"step": "consent", "text": "valla şimdi biraz işim var sonra arasanız", "expected": {"kind": "value", "value": false}}
+{"step": "consent", "text": "başla bakalım", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "hmm", "expected": {"kind": "none"}}
+{"step": "consent", "text": "kısa olacaksa olur", "expected": {"kind": "value", "value": true}, "note": "conditional yes; the agent already said it is short"}
+{"step": "consent", "text": "kim arıyor", "expected": {"kind": "none"}}
+{"step": "consent", "text": "yok", "expected": {"kind": "value", "value": false}}
+{"step": "consent", "text": "evet", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "evettt", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "hayır", "expected": {"kind": "value", "value": false}}
+{"step": "consent", "text": "olur olur sor", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "bi dakika ya. tamam başlayabiliriz", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "şu an olmaz", "expected": {"kind": "value", "value": false}}
+{"step": "consent", "text": "buyrun sorun", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "pek emin değilim", "expected": {"kind": "none"}}
+{"step": "consent", "text": "ne kazanıyorum karşılığında", "expected": {"kind": "none"}}
+{"step": "consent", "text": "istemem kardeşim", "expected": {"kind": "value", "value": false}}
+{"step": "consent", "text": "hadi başlayalım", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "tamam olur ama hızlı olsun", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "alo sesim geliyor mu", "expected": {"kind": "none"}}
+{"step": "consent", "text": "şimdi değil", "expected": {"kind": "value", "value": false}}
+{"step": "consent", "text": "evet evet", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "sure", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "başka zaman", "expected": {"kind": "value", "value": false}}
+{"step": "consent", "text": "ya ben çay içmiyorum ki", "expected": {"kind": "none"}, "note": "an objection to the topic, not a yes or a no to starting"}
+{"step": "consent", "text": "napıyım olsun bakalım", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "hayır, aslında olur başlayalım", "expected": {"kind": "value", "value": true}, "note": "self-correction, ends on yes"}
+{"step": "consent", "text": "yarın olsa", "expected": {"kind": "value", "value": false}, "note": "asks for later, so not now"}
+{"step": "consent", "text": "bilmem", "expected": {"kind": "none"}}
+{"step": "consent", "text": "anket mi? peki", "expected": {"kind": "value", "value": true}, "note": "peki after a clarifying echo reads as reluctant agreement"}
+{"step": "consent", "text": "gerek yok", "expected": {"kind": "value", "value": false}}
+{"step": "consent", "text": "kısa dediniz di mi tamam", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "çay mı kahve mi onu mu soracaksınız", "expected": {"kind": "none"}}
+{"step": "consent", "text": "olmaz", "expected": {"kind": "value", "value": false}}
+{"step": "consent", "text": "eyvallah başlayalım hocam", "expected": {"kind": "value", "value": true}}
+{"step": "consent", "text": "yok sağ ol, istemiyorum", "expected": {"kind": "value", "value": false}}
+{"step": "count", "text": "3 bardak", "expected": {"kind": "value", "value": 3}}
+{"step": "count", "text": "günde iki bardak", "expected": {"kind": "value", "value": 2}}
+{"step": "count", "text": "valla beş altı bardak içerim", "expected": {"kind": "range", "value": 5, "high": 6}}
+{"step": "count", "text": "hiç içmem", "expected": {"kind": "value", "value": 0}}
+{"step": "count", "text": "bir buçuk", "expected": {"kind": "value", "value": 1.5}}
+{"step": "count", "text": "yarım bardak", "expected": {"kind": "value", "value": 0.5}}
+{"step": "count", "text": "sabah iki akşam bir", "expected": {"kind": "value", "value": 3}}
+{"step": "count", "text": "ondan fazla", "expected": {"kind": "none"}, "note": "a lower bound only"}
+{"step": "count", "text": "onu bulur", "expected": {"kind": "ambiguous", "value": 10}}
+{"step": "count", "text": "çok içerim ya", "expected": {"kind": "none"}}
+{"step": "count", "text": "haftada iki üç", "expected": {"kind": "none"}, "note": "per week, not per day"}
+{"step": "count", "text": "bir bardak bile içmiyorum", "expected": {"kind": "value", "value": 0}, "note": "bir bardak bile = not even one cup"}
+{"step": "count", "text": "ııı şey dört", "expected": {"kind": "value", "value": 4}}
+{"step": "count", "text": "on bardak falan", "expected": {"kind": "value", "value": 10}}
+{"step": "count", "text": "on iki", "expected": {"kind": "value", "value": 12}, "note": "twelve, not a ten-to-two range"}
+{"step": "count", "text": "iki üç bardak", "expected": {"kind": "range", "value": 2, "high": 3}}
+{"step": "count", "text": "yedi sekiz", "expected": {"kind": "range", "value": 7, "high": 8}}
+{"step": "count", "text": "onu bilmiyorum valla saymadım", "expected": {"kind": "none"}}
+{"step": "count", "text": "eee kahvaltıda iki öğlen bir akşam da iki", "expected": {"kind": "value", "value": 5}}
+{"step": "count", "text": "bayağı içiyorum", "expected": {"kind": "none"}}
+{"step": "count", "text": "5 bardak", "expected": {"kind": "value", "value": 5}}
+{"step": "count", "text": "bi altı yedi bardak", "expected": {"kind": "range", "value": 6, "high": 7}, "note": "bi here means roughly, not one"}
+{"step": "count", "text": "ikiden fazla", "expected": {"kind": "none"}}
+{"step": "count", "text": "hmm dört mü beş mi dört diyelim", "expected": {"kind": "value", "value": 4}, "note": "settles on four at the end"}
+{"step": "count", "text": "three cups maybe", "expected": {"kind": "value", "value": 3}}
+{"step": "count", "text": "sadece bir tane sabah", "expected": {"kind": "value", "value": 1}}
+{"step": "count", "text": "aslında içmem ama misafir gelince bir bardak", "expected": {"kind": "none"}, "note": "only on guest days; arguable as 0 for a normal day"}
+{"step": "count", "text": "günde 2 bazen 3", "expected": {"kind": "range", "value": 2, "high": 3}, "note": "usually 2, sometimes 3; could be argued as 2"}
+{"step": "count", "text": "on on beş bardak", "expected": {"kind": "range", "value": 10, "high": 15}}
+{"step": "count", "text": "neden soruyorsunuz", "expected": {"kind": "none"}}
+{"step": "count", "text": "bir iki bardak", "expected": {"kind": "range", "value": 1, "high": 2}}
+{"step": "count", "text": "ondan az", "expected": {"kind": "none"}}
+{"step": "count", "text": "sıfır, kahveciyim ben", "expected": {"kind": "value", "value": 0}}
+{"step": "count", "text": "altı bardaktan fazla değildir", "expected": {"kind": "none"}, "note": "an upper bound only"}
+{"step": "count", "text": "çay içmem ki ben kahve içerim", "expected": {"kind": "value", "value": 0}}
+{"step": "count", "text": "iki bardak bir de yarım", "expected": {"kind": "value", "value": 2.5}}
+{"step": "count", "text": "dört beş bardak gine içerim heralde", "expected": {"kind": "range", "value": 4, "high": 5}}
+{"step": "count", "text": "bir şey diyemem değişiyor", "expected": {"kind": "none"}}
+{"step": "count", "text": "onu içerim günde", "expected": {"kind": "ambiguous", "value": 10}}
+{"step": "count", "text": "sekiz", "expected": {"kind": "value", "value": 8}}
+{"step": "count", "text": "üç bardak, yok yok dört", "expected": {"kind": "value", "value": 4}}
+{"step": "count", "text": "yirmi", "expected": {"kind": "value", "value": 20}, "note": "high but plausible for a heavy tea drinker"}
+{"step": "count", "text": "ayda bir", "expected": {"kind": "none"}, "note": "per month, not per day"}
+{"step": "count", "text": "günde iki demlik", "expected": {"kind": "none"}, "note": "teapots, not cups; cups per pot unknown"}
+{"step": "count", "text": "bir buçuk iki bardak", "expected": {"kind": "range", "value": 1.5, "high": 2}}
+{"step": "count", "text": "onu ben de merak ediyorum", "expected": {"kind": "none"}, "note": "onu is the pronoun (that question)"}
+{"step": "count", "text": "onu geçer", "expected": {"kind": "none"}, "note": "exceeds ten / exceeds it: a bound either way, so not ambiguous 10"}
+{"step": "count", "text": "sabahları üç tane içerim, akşam içmem", "expected": {"kind": "value", "value": 3}}
+{"step": "count", "text": "çok değil iki", "expected": {"kind": "value", "value": 2}}
+{"step": "count", "text": "on beş yirmi", "expected": {"kind": "range", "value": 15, "high": 20}}
+{"step": "item", "text": "bir", "expected": {"kind": "value", "value": 1}}
+{"step": "item", "text": "siyah çay", "expected": {"kind": "value", "value": 1}}
+{"step": "item", "text": "üç numaraa", "expected": {"kind": "value", "value": 3}}
+{"step": "item", "text": "üçüncüsü", "expected": {"kind": "value", "value": 3}}
+{"step": "item", "text": "kahve tabii ki", "expected": {"kind": "value", "value": 4}}
+{"step": "item", "text": "yeşil çay", "expected": {"kind": "value", "value": 2}}
+{"step": "item", "text": "ıhlamur severim", "expected": {"kind": "value", "value": 3}}
+{"step": "item", "text": "papatya çayı", "expected": {"kind": "value", "value": 3}}
+{"step": "item", "text": "türk kahvesi", "expected": {"kind": "value", "value": 4}}
+{"step": "item", "text": "nescafe içiyorum genelde", "expected": {"kind": "value", "value": 4}}
+{"step": "item", "text": "demli çay", "expected": {"kind": "value", "value": 1}}
+{"step": "item", "text": "çay", "expected": {"kind": "none"}}
+{"step": "item", "text": "hepsi", "expected": {"kind": "none"}}
+{"step": "item", "text": "ortadaki", "expected": {"kind": "none"}}
+{"step": "item", "text": "beş", "expected": {"kind": "none"}}
+{"step": "item", "text": "iki ile dört arası kaldım", "expected": {"kind": "none"}}
+{"step": "item", "text": "ilki", "expected": {"kind": "value", "value": 1}}
+{"step": "item", "text": "dördüncü", "expected": {"kind": "value", "value": 4}}
+{"step": "item", "text": "ikinci olan", "expected": {"kind": "value", "value": 2}}
+{"step": "item", "text": "şey bitki çayı yani adaçayı falan", "expected": {"kind": "value", "value": 3}}
+{"step": "item", "text": "kahve yok yok siyah çay", "expected": {"kind": "value", "value": 1}}
+{"step": "item", "text": "black tea", "expected": {"kind": "value", "value": 1}}
+{"step": "item", "text": "coffee", "expected": {"kind": "value", "value": 4}}
+{"step": "item", "text": "green tea of course", "expected": {"kind": "value", "value": 2}}
+{"step": "item", "text": "tekrar okur musunuz", "expected": {"kind": "none"}}
+{"step": "item", "text": "hangisi ucuzsa", "expected": {"kind": "none"}}
+{"step": "item", "text": "dört", "expected": {"kind": "value", "value": 4}}
+{"step": "item", "text": "4", "expected": {"kind": "value", "value": 4}}
+{"step": "item", "text": "2 numara", "expected": {"kind": "value", "value": 2}}
+{"step": "item", "text": "valla ben klasik çaycıyım, bildiğin ince belli bardakta siyah", "expected": {"kind": "value", "value": 1}}
+{"step": "item", "text": "kuşburnu", "expected": {"kind": "value", "value": 3}}
+{"step": "item", "text": "espresso", "expected": {"kind": "value", "value": 4}}
+{"step": "item", "text": "filtre kahve içerim sabahları", "expected": {"kind": "value", "value": 4}}
+{"step": "item", "text": "yeşil", "expected": {"kind": "value", "value": 2}}
+{"step": "item", "text": "matcha", "expected": {"kind": "value", "value": 2}, "note": "matcha is a green tea"}
+{"step": "item", "text": "bir şey diyemem", "expected": {"kind": "none"}, "note": "bir is an article here, not option one"}
+{"step": "item", "text": "birinciyi", "expected": {"kind": "value", "value": 1}}
+{"step": "item", "text": "bitki", "expected": {"kind": "value", "value": 3}}
+{"step": "item", "text": "rize çayı", "expected": {"kind": "value", "value": 1}, "note": "Rize tea is black tea"}
+{"step": "item", "text": "bir ve dört", "expected": {"kind": "none"}, "note": "two options"}
+{"step": "item", "text": "ada çayı", "expected": {"kind": "value", "value": 3}}
+{"step": "item", "text": "earl grey", "expected": {"kind": "value", "value": 1}, "note": "earl grey is a flavoured black tea"}
+{"step": "item", "text": "kahve ama sütlü", "expected": {"kind": "value", "value": 4}}
+{"step": "item", "text": "ne demiştiniz birinci neydi", "expected": {"kind": "none"}}
+{"step": "item", "text": "çay çay siyah olan", "expected": {"kind": "value", "value": 1}}
+{"step": "item", "text": "üç mü dört mü üç", "expected": {"kind": "value", "value": 3}}
+{"step": "item", "text": "hiçbirini", "expected": {"kind": "none"}}
+{"step": "item", "text": "sonuncusu", "expected": {"kind": "value", "value": 4}}
+{"step": "item", "text": "ilk söylediğiniz", "expected": {"kind": "value", "value": 1}}
+{"step": "item", "text": "yeşil çay mı bitki çayı mı ikisi de güzel", "expected": {"kind": "none"}}
+{"step": "score", "text": "sekiz", "expected": {"kind": "value", "value": 8}}
+{"step": "score", "text": "10", "expected": {"kind": "value", "value": 10}}
+{"step": "score", "text": "tam puan", "expected": {"kind": "value", "value": 10}}
+{"step": "score", "text": "ona dokuz veririm", "expected": {"kind": "value", "value": 9}}
+{"step": "score", "text": "onu veririm", "expected": {"kind": "ambiguous", "value": 10}}
+{"step": "score", "text": "onu hak ediyor", "expected": {"kind": "ambiguous", "value": 10}}
+{"step": "score", "text": "ona sekiz derim", "expected": {"kind": "value", "value": 8}}
+{"step": "score", "text": "ona puan vermem", "expected": {"kind": "none"}}
+{"step": "score", "text": "yedi buçuk", "expected": {"kind": "none"}}
+{"step": "score", "text": "sekiz dokuz", "expected": {"kind": "none"}}
+{"step": "score", "text": "on bir", "expected": {"kind": "none"}, "note": "out of range (a joke eleven)"}
+{"step": "score", "text": "sıfır", "expected": {"kind": "value", "value": 0}}
+{"step": "score", "text": "ııı yedi diyeyim", "expected": {"kind": "value", "value": 7}}
+{"step": "score", "text": "beş", "expected": {"kind": "value", "value": 5}}
+{"step": "score", "text": "dokuz yok yok on", "expected": {"kind": "value", "value": 10}}
+{"step": "score", "text": "on", "expected": {"kind": "value", "value": 10}}
+{"step": "score", "text": "full veririm", "expected": {"kind": "value", "value": 10}, "note": "full = tam puan in colloquial Turkish"}
+{"step": "score", "text": "valla ona on veririm", "expected": {"kind": "value", "value": 10}}
+{"step": "score", "text": "onun puanı ondur", "expected": {"kind": "value", "value": 10}, "note": "ondur is clearly ten; onun is the pronoun"}
+{"step": "score", "text": "hmm 7", "expected": {"kind": "value", "value": 7}}
+{"step": "score", "text": "bilmiyorum ki", "expected": {"kind": "none"}}
+{"step": "score", "text": "yüz", "expected": {"kind": "none"}}
+{"step": "score", "text": "eight", "expected": {"kind": "value", "value": 8}}
+{"step": "score", "text": "onu sormanıza gerek yok, on tabii", "expected": {"kind": "value", "value": 10}}
+{"step": "score", "text": "altı falan", "expected": {"kind": "value", "value": 6}, "note": "falan is a hedge on a single number"}
+{"step": "score", "text": "ondan aşağı vermem", "expected": {"kind": "none"}, "note": "a bound (not less than ten / than that); arguable as 10"}
+{"step": "score", "text": "dokuz", "expected": {"kind": "value", "value": 9}}
+{"step": "score", "text": "bir puan bile vermem", "expected": {"kind": "value", "value": 0}, "note": "not even one point = zero; bir is emphatic"}
+{"step": "score", "text": "puan mı? onu hiç düşünmedim", "expected": {"kind": "none"}}
+{"step": "score", "text": "dört", "expected": {"kind": "value", "value": 4}}
+{"step": "score", "text": "üç", "expected": {"kind": "value", "value": 3}}
+{"step": "score", "text": "on üzerinden sekiz", "expected": {"kind": "value", "value": 8}}
+{"step": "score", "text": "ona da on derim", "expected": {"kind": "value", "value": 10}}
+{"step": "score", "text": "iki", "expected": {"kind": "value", "value": 2}}
+{"step": "score", "text": "onu bilemem", "expected": {"kind": "none"}}
+{"step": "score", "text": "ona veriyorum yani tam not", "expected": {"kind": "value", "value": 10}, "note": "tam not settles ona as ten"}
+{"step": "score", "text": "çok severim, yüksek bi puan", "expected": {"kind": "none"}}
+{"step": "score", "text": "bi yedi", "expected": {"kind": "value", "value": 7}}
+{"step": "score", "text": "ona veririm ya", "expected": {"kind": "ambiguous", "value": 10}}
+{"step": "score", "text": "puan veremem", "expected": {"kind": "none"}}
+{"step": "score", "text": "dokuz buçuk", "expected": {"kind": "none"}}
+{"step": "score", "text": "kesin on", "expected": {"kind": "value", "value": 10}}
+{"step": "score", "text": "beş altı", "expected": {"kind": "none"}}
+{"step": "score", "text": "6", "expected": {"kind": "value", "value": 6}}
+{"step": "score", "text": "ondan bir eksik", "expected": {"kind": "value", "value": 9}, "note": "one less than ten; a reader without arithmetic sees 10 and 1"}
+{"step": "score", "text": "yedi sekiz arası", "expected": {"kind": "none"}}
+{"step": "score", "text": "onu veririm herhalde, belki dokuz", "expected": {"kind": "none"}, "note": "ten-or-it then nine: two candidate values"}
+{"step": "score", "text": "ona dokuz buçuk", "expected": {"kind": "none"}, "note": "half"}
+{"step": "score", "text": "on, kesinlikle on", "expected": {"kind": "value", "value": 10}}
+{"step": "score", "text": "sıfırdan ona dediniz di mi, sekiz", "expected": {"kind": "value", "value": 8}, "note": "ona echoes the question's scale end"}
+{"step": "time", "text": "akşam yedi", "expected": {"kind": "value", "value": [19, 0]}}
+{"step": "time", "text": "sabah sekizde", "expected": {"kind": "value", "value": [8, 0]}}
+{"step": "time", "text": "saat 8", "expected": {"kind": "value", "value": [8, 0]}}
+{"step": "time", "text": "öğleden sonra üç gibi", "expected": {"kind": "value", "value": [15, 0]}}
+{"step": "time", "text": "akşamları", "expected": {"kind": "none"}}
+{"step": "time", "text": "sabah erken", "expected": {"kind": "none"}}
+{"step": "time", "text": "yemekten sonra", "expected": {"kind": "none"}}
+{"step": "time", "text": "her zaman", "expected": {"kind": "none"}}
+{"step": "time", "text": "yedi sekiz gibi", "expected": {"kind": "none"}}
+{"step": "time", "text": "gece dokuz", "expected": {"kind": "value", "value": [21, 0]}}
+{"step": "time", "text": "gece iki", "expected": {"kind": "value", "value": [2, 0]}}
+{"step": "time", "text": "gece yarısı", "expected": {"kind": "value", "value": [0, 0]}}
+{"step": "time", "text": "öğlen", "expected": {"kind": "value", "value": [12, 0]}}
+{"step": "time", "text": "öğlen bir", "expected": {"kind": "value", "value": [13, 0]}}
+{"step": "time", "text": "üçte", "expected": {"kind": "value", "value": [3, 0]}}
+{"step": "time", "text": "dörde çeyrek var", "expected": {"kind": "value", "value": [3, 45]}}
+{"step": "time", "text": "beşi çeyrek geçe", "expected": {"kind": "value", "value": [5, 15]}}
+{"step": "time", "text": "akşam sekizi çeyrek geçe", "expected": {"kind": "value", "value": [20, 15]}}
+{"step": "time", "text": "sabah yediye on var", "expected": {"kind": "value", "value": [6, 50]}}
+{"step": "time", "text": "akşam altı buçuk", "expected": {"kind": "value", "value": [18, 30]}}
+{"step": "time", "text": "ikindi beş", "expected": {"kind": "value", "value": [17, 0]}}
+{"step": "time", "text": "saat on bir buçukta", "expected": {"kind": "value", "value": [11, 30]}}
+{"step": "time", "text": "ııı sabah dokuz yok yok on", "expected": {"kind": "value", "value": [10, 0]}}
+{"step": "time", "text": "around 5 pm", "expected": {"kind": "value", "value": [17, 0]}}
+{"step": "time", "text": "akşam 9 da", "expected": {"kind": "value", "value": [21, 0]}}
+{"step": "time", "text": "sabah ve akşam", "expected": {"kind": "none"}}
+{"step": "time", "text": "sabah 7 akşam 7", "expected": {"kind": "none"}}
+{"step": "time", "text": "gece 12", "expected": {"kind": "value", "value": [0, 0]}}
+{"step": "time", "text": "valla saat mi tutuyorum", "expected": {"kind": "none"}}
+{"step": "time", "text": "on ikiye çeyrek var", "expected": {"kind": "value", "value": [11, 45]}}
+{"step": "time", "text": "akşam ona doğru", "expected": {"kind": "value", "value": [22, 0]}, "note": "ona = to ten here (dative of on), not the pronoun"}
+{"step": "time", "text": "kahvaltıda", "expected": {"kind": "none"}}
+{"step": "time", "text": "akşam onu geçer", "expected": {"kind": "none"}, "note": "after ten in the evening: a bound, not a time"}
+{"step": "time", "text": "sabahları dokuzda içerim", "expected": {"kind": "value", "value": [9, 0]}}
+{"step": "time", "text": "öğleden sonra iki buçuk", "expected": {"kind": "value", "value": [14, 30]}}
+{"step": "time", "text": "akşam yemeğinden sonra sekiz gibi", "expected": {"kind": "value", "value": [20, 0]}, "note": "akşam sets the half; sekiz is the hour"}
+{"step": "time", "text": "on", "expected": {"kind": "value", "value": [10, 0]}}
+{"step": "time", "text": "saat 4", "expected": {"kind": "value", "value": [4, 0]}, "note": "bare hour stays as said, though a human would guess 16:00"}
+{"step": "time", "text": "gece on bir", "expected": {"kind": "value", "value": [23, 0]}}
+{"step": "time", "text": "akşam on bire on var", "expected": {"kind": "value", "value": [22, 50]}}
+{"step": "time", "text": "sabah altıda kalkarım, hemen", "expected": {"kind": "value", "value": [6, 0]}}
+{"step": "time", "text": "onu hiç düşünmedim", "expected": {"kind": "none"}}
+{"step": "time", "text": "bilmem her an", "expected": {"kind": "none"}}
+{"step": "time", "text": "gün boyu", "expected": {"kind": "none"}}
+{"step": "time", "text": "akşamüstü beş buçuk", "expected": {"kind": "value", "value": [17, 30]}, "note": "akşamüstü counts as an afternoon/evening word"}
+{"step": "time", "text": "saat 15", "expected": {"kind": "value", "value": [15, 0]}}
+{"step": "time", "text": "15:30 gibi", "expected": {"kind": "value", "value": [15, 30]}}
+{"step": "time", "text": "öğlene doğru", "expected": {"kind": "none"}, "note": "towards noon, no hour; arguable as 12:00"}
+{"step": "time", "text": "sabah dokuz buçuk ya da on", "expected": {"kind": "none"}}
+{"step": "time", "text": "akşam yediyi çeyrek geçe falan", "expected": {"kind": "value", "value": [19, 15]}}
+{"step": "drink", "text": "çay", "expected": {"kind": "value", "value": "çay"}}
+{"step": "drink", "text": "kahve", "expected": {"kind": "value", "value": "kahve"}}
+{"step": "drink", "text": "çay tabii ki", "expected": {"kind": "value", "value": "çay"}}
+{"step": "drink", "text": "ikisi de", "expected": {"kind": "value", "value": "ikisi"}}
+{"step": "drink", "text": "hem çay hem kahve", "expected": {"kind": "value", "value": "ikisi"}}
+{"step": "drink", "text": "ne çay ne kahve", "expected": {"kind": "value", "value": "hiçbiri"}}
+{"step": "drink", "text": "ikisini de içmem", "expected": {"kind": "value", "value": "hiçbiri"}}
+{"step": "drink", "text": "su", "expected": {"kind": "value", "value": "hiçbiri"}}
+{"step": "drink", "text": "ayran", "expected": {"kind": "value", "value": "hiçbiri"}}
+{"step": "drink", "text": "fark etmez", "expected": {"kind": "none"}}
+{"step": "drink", "text": "duruma göre", "expected": {"kind": "none"}}
+{"step": "drink", "text": "ikisinden biri", "expected": {"kind": "none"}}
+{"step": "drink", "text": "çay ama bazen kahve", "expected": {"kind": "value", "value": "çay"}}
+{"step": "drink", "text": "kahve yok yok çay", "expected": {"kind": "value", "value": "çay"}}
+{"step": "drink", "text": "tea", "expected": {"kind": "value", "value": "çay"}}
+{"step": "drink", "text": "coffee", "expected": {"kind": "value", "value": "kahve"}}
+{"step": "drink", "text": "çayı severim be", "expected": {"kind": "value", "value": "çay"}}
+{"step": "drink", "text": "türk kahvesi", "expected": {"kind": "value", "value": "kahve"}}
+{"step": "drink", "text": "nescafe", "expected": {"kind": "value", "value": "kahve"}}
+{"step": "drink", "text": "yeşil çay", "expected": {"kind": "value", "value": "çay"}}
+{"step": "drink", "text": "ıhlamur", "expected": {"kind": "value", "value": "çay"}, "note": "herbal tea counts as a tea kind; some would call it neither"}
+{"step": "drink", "text": "hiçbiri", "expected": {"kind": "value", "value": "hiçbiri"}}
+{"step": "drink", "text": "tek kelime mi? çay", "expected": {"kind": "value", "value": "çay"}}
+{"step": "drink", "text": "kahvee", "expected": {"kind": "value", "value": "kahve"}}
+{"step": "drink", "text": "çay çay çay", "expected": {"kind": "value", "value": "çay"}}
+{"step": "drink", "text": "valla tek kelimeyle söyleyemem ki", "expected": {"kind": "none"}}
+{"step": "drink", "text": "hmm zor soru", "expected": {"kind": "none"}}
+{"step": "drink", "text": "kahve ama sabahları sadece", "expected": {"kind": "value", "value": "kahve"}}
+{"step": "drink", "text": "bilmiyorum", "expected": {"kind": "none"}}
+{"step": "drink", "text": "both", "expected": {"kind": "value", "value": "ikisi"}}
+{"step": "drink", "text": "neither", "expected": {"kind": "value", "value": "hiçbiri"}}
+{"step": "drink", "text": "maden suyu", "expected": {"kind": "value", "value": "hiçbiri"}}
+{"step": "drink", "text": "kola", "expected": {"kind": "value", "value": "hiçbiri"}}
+{"step": "drink", "text": "çay dedim ya", "expected": {"kind": "value", "value": "çay"}}
+{"step": "drink", "text": "ikisi", "expected": {"kind": "value", "value": "ikisi"}}
+{"step": "drink", "text": "ikisini de severim", "expected": {"kind": "value", "value": "ikisi"}}
+{"step": "drink", "text": "hiçbirini sevmem", "expected": {"kind": "value", "value": "hiçbiri"}}
+{"step": "drink", "text": "espresso", "expected": {"kind": "value", "value": "kahve"}}
+{"step": "drink", "text": "çayy", "expected": {"kind": "value", "value": "çay"}}
+{"step": "drink", "text": "kahve mi çay mı, ya ben ikisini de eşit içerim", "expected": {"kind": "value", "value": "ikisi"}}
+{"step": "drink", "text": "çay, kahve sevmem", "expected": {"kind": "value", "value": "çay"}}
+{"step": "drink", "text": "kahve, çay içmem", "expected": {"kind": "value", "value": "kahve"}}
+{"step": "drink", "text": "neden soruyorsunuz", "expected": {"kind": "none"}}
+{"step": "drink", "text": "bir şey içmem", "expected": {"kind": "value", "value": "hiçbiri"}, "note": "bir şey içmem = I drink nothing; bir is an article"}
+{"step": "drink", "text": "sıcak çikolata", "expected": {"kind": "value", "value": "hiçbiri"}}
+{"step": "drink", "text": "ya şimdi sorarsanız kahve ama normalde çay", "expected": {"kind": "value", "value": "çay"}, "note": "normalde marks tea as the main habit even though kahve comes first; arguable as kahve or none"}
+{"step": "drink", "text": "çay mı dediniz evet çay", "expected": {"kind": "value", "value": "çay"}}
+{"step": "drink", "text": "hangisini daha çok içiyorum diye mi soruyorsunuz", "expected": {"kind": "none"}}
+{"step": "drink", "text": "kahve kahve", "expected": {"kind": "value", "value": "kahve"}}
+{"step": "drink", "text": "ne biri ne öbürü", "expected": {"kind": "value", "value": "hiçbiri"}}

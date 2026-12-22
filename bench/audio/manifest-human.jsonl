@@ -1,0 +1,120 @@
+{"id": "r1-005", "step": "consent", "text": "hı hı yok hayır", "expected": {"kind": "value", "value": false}, "note": "self-correction to no", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-005.wav"}
+{"id": "r1-006", "step": "consent", "text": "yok yok sonra yapalım", "expected": {"kind": "value", "value": false}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-006.wav"}
+{"id": "r1-007", "step": "consent", "text": "hayır hayır", "expected": {"kind": "value", "value": false}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-007.wav"}
+{"id": "r1-014", "step": "consent", "text": "hayır teşekkürler", "expected": {"kind": "value", "value": false}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-014.wav"}
+{"id": "r1-036", "step": "consent", "text": "kesinlikle hayır", "expected": {"kind": "value", "value": false}, "note": "'kesinlikle' alone is yes; here it intensifies no", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-036.wav"}
+{"id": "r1-039", "step": "consent", "text": "evet, yok yok vazgeçtim", "expected": {"kind": "value", "value": false}, "note": "self-correction to no", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-039.wav"}
+{"id": "r1-054", "step": "consent", "text": "hayır yani evet evet başlayalım", "expected": {"kind": "value", "value": true}, "note": "self-correction to yes", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-054.wav"}
+{"id": "r1-057", "step": "consent", "text": "hayır şimdi olmaz", "expected": {"kind": "value", "value": false}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-057.wav"}
+{"id": "r1-063", "step": "consent", "text": "hayır", "expected": {"kind": "value", "value": false}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-063.wav"}
+{"id": "r1-066", "step": "consent", "text": "hayır kalsın", "expected": {"kind": "value", "value": false}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-066.wav"}
+{"id": "r1-078", "step": "count", "text": "on", "expected": {"kind": "value", "value": 10}, "note": "plain ten", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-078.wav"}
+{"id": "r1-084", "step": "count", "text": "dört yok yok beş", "expected": {"kind": "value", "value": 5}, "note": "self-correction", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-084.wav"}
+{"id": "r1-089", "step": "count", "text": "günde onu bulur", "expected": {"kind": "ambiguous", "value": 10}, "note": "'reaches that' vs 'reaches ten'", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-089.wav"}
+{"id": "r1-097", "step": "count", "text": "on iki", "expected": {"kind": "value", "value": 12}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-097.wav"}
+{"id": "r1-101", "step": "count", "text": "bir iki bardak, yok aslında üç", "expected": {"kind": "value", "value": 3}, "note": "self-correction", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-101.wav"}
+{"id": "r1-102", "step": "count", "text": "eskiden on içerdim şimdi iki", "expected": {"kind": "value", "value": 2}, "note": "current value wins; 'on' is a past value", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-102.wav"}
+{"id": "r1-108", "step": "count", "text": "on beş", "expected": {"kind": "value", "value": 15}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-108.wav"}
+{"id": "r1-110", "step": "count", "text": "sekiz on", "expected": {"kind": "range", "value": 8, "high": 10}, "note": "plain 'on' inside a range", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-110.wav"}
+{"id": "r1-111", "step": "count", "text": "ona yakın", "expected": {"kind": "ambiguous", "value": 10}, "note": "'close to it' vs 'close to ten'", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-111.wav"}
+{"id": "r1-125", "step": "count", "text": "onu geçmez herhalde", "expected": {"kind": "none"}, "note": "relabelled in the label audit: a bound, not an amount; same rule as 'ikiden fazla'", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-125.wav"}
+{"id": "r1-126", "step": "count", "text": "on bardak", "expected": {"kind": "value", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-126.wav"}
+{"id": "r1-129", "step": "count", "text": "üç, hayır pardon dört", "expected": {"kind": "value", "value": 4}, "note": "self-correction", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-129.wav"}
+{"id": "r1-130", "step": "count", "text": "onu bilmiyorum", "expected": {"kind": "none"}, "note": "relabelled in the label audit: 'onu' is only the pronoun here: 'I don't know that'", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-130.wav"}
+{"id": "r1-165", "step": "item", "text": "ilki yok pardon sonuncusu", "expected": {"kind": "value", "value": 4}, "note": "self-correction", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-165.wav"}
+{"id": "r1-168", "step": "item", "text": "ııı yeşil yok yok bitki çayı", "expected": {"kind": "value", "value": 3}, "note": "self-correction", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-168.wav"}
+{"id": "r1-204", "step": "item", "text": "iki, yok yok bir", "expected": {"kind": "value", "value": 1}, "note": "self-correction", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-204.wav"}
+{"id": "r1-212", "step": "score", "text": "ona sekiz derim", "expected": {"kind": "value", "value": 8}, "note": "'ona' is the pronoun", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-212.wav"}
+{"id": "r1-215", "step": "score", "text": "on bir", "expected": {"kind": "none"}, "note": "out of range", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-215.wav"}
+{"id": "r1-216", "step": "score", "text": "tabii ki on", "expected": {"kind": "value", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-216.wav"}
+{"id": "r1-225", "step": "score", "text": "on üzerinden dokuz", "expected": {"kind": "value", "value": 9}, "note": "nine out of ten", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-225.wav"}
+{"id": "r1-226", "step": "score", "text": "dokuz değil on", "expected": {"kind": "value", "value": 10}, "note": "correction", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-226.wav"}
+{"id": "r1-232", "step": "score", "text": "ona on veririm", "expected": {"kind": "value", "value": 10}, "note": "'ona' = to it, 'on' = ten; clear", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-232.wav"}
+{"id": "r1-234", "step": "score", "text": "ona puan vermem", "expected": {"kind": "none"}, "note": "'I won't rate it'; 'ona' is only the pronoun here", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-234.wav"}
+{"id": "r1-237", "step": "score", "text": "onu veririm", "expected": {"kind": "ambiguous", "value": 10}, "note": "'I'd give that' vs 'I'd give ten'", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-237.wav"}
+{"id": "r1-238", "step": "score", "text": "ona dokuz veririm", "expected": {"kind": "value", "value": 9}, "note": "'ona' is the pronoun; score is 9", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-238.wav"}
+{"id": "r1-239", "step": "score", "text": "valla çok severim on numara on", "expected": {"kind": "value", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-239.wav"}
+{"id": "r1-241", "step": "score", "text": "on", "expected": {"kind": "value", "value": 10}, "note": "plain ten", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-241.wav"}
+{"id": "r1-242", "step": "score", "text": "on numara", "expected": {"kind": "value", "value": 10}, "note": "idiom for excellent, also literally ten", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-242.wav"}
+{"id": "r1-243", "step": "score", "text": "on üzerinden on", "expected": {"kind": "value", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-243.wav"}
+{"id": "r1-244", "step": "score", "text": "on puan", "expected": {"kind": "value", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-244.wav"}
+{"id": "r1-245", "step": "score", "text": "altı yok yok yedi", "expected": {"kind": "value", "value": 7}, "note": "self-correction", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-245.wav"}
+{"id": "r1-246", "step": "score", "text": "onu verelim", "expected": {"kind": "ambiguous", "value": 10}, "note": "'let's give that' vs 'let's give ten'", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-246.wav"}
+{"id": "r1-250", "step": "score", "text": "on veririm", "expected": {"kind": "value", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-250.wav"}
+{"id": "r1-257", "step": "score", "text": "onu", "expected": {"kind": "ambiguous", "value": 10}, "note": "bare 'onu': 'that' or 'ten'", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-257.wav"}
+{"id": "r1-262", "step": "score", "text": "Dokuz, belki on.", "expected": {"kind": "none"}, "note": "two values, no way to choose", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-262.wav"}
+{"id": "r1-265", "step": "score", "text": "kahveye on", "expected": {"kind": "value", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-265.wav"}
+{"id": "r1-268", "step": "score", "text": "onu hak ediyor", "expected": {"kind": "ambiguous", "value": 10}, "note": "'it deserves that' vs 'it deserves ten'", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-268.wav"}
+{"id": "r1-272", "step": "score", "text": "on, yok dokuz olsun", "expected": {"kind": "value", "value": 9}, "note": "self-correction", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-272.wav"}
+{"id": "r1-273", "step": "score", "text": "onu verebilirim galiba", "expected": {"kind": "ambiguous", "value": 10}, "note": "'I could give that' vs 'I could give ten'", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-273.wav"}
+{"id": "r1-274", "step": "score", "text": "ona yakın bir şey", "expected": {"kind": "ambiguous", "value": 10}, "note": "'close to that' vs 'close to ten'", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-274.wav"}
+{"id": "r1-278", "step": "score", "text": "onun hakkı on", "expected": {"kind": "value", "value": 10}, "note": "'onun' is the pronoun; 'on' gives the score", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-278.wav"}
+{"id": "r1-281", "step": "time", "text": "gece on birde", "expected": {"kind": "value", "value": [23, 0]}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-281.wav"}
+{"id": "r1-285", "step": "time", "text": "sabah sekiz, yok yok dokuz", "expected": {"kind": "value", "value": [9, 0]}, "note": "self-correction", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-285.wav"}
+{"id": "r1-286", "step": "time", "text": "on birde", "expected": {"kind": "value", "value": [11, 0]}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-286.wav"}
+{"id": "r1-310", "step": "time", "text": "altıya on var", "expected": {"kind": "value", "value": [5, 50]}, "note": "'on' here is minutes", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-310.wav"}
+{"id": "r1-316", "step": "time", "text": "on dört otuz", "expected": {"kind": "value", "value": [14, 30]}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-316.wav"}
+{"id": "r1-317", "step": "time", "text": "on", "expected": {"kind": "value", "value": [10, 0]}, "note": "plain ten", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-317.wav"}
+{"id": "r1-318", "step": "time", "text": "akşam on", "expected": {"kind": "value", "value": [22, 0]}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-318.wav"}
+{"id": "r1-325", "step": "time", "text": "öğlen on ikide", "expected": {"kind": "value", "value": [12, 0]}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-325.wav"}
+{"id": "r1-338", "step": "time", "text": "on üçte", "expected": {"kind": "value", "value": [13, 0]}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-338.wav"}
+{"id": "r1-387", "step": "drink", "text": "kahve yok yok çay", "expected": {"kind": "value", "value": "çay"}, "note": "self-correction", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-387.wav"}
+{"id": "r1-403", "step": "drink", "text": "çay, hayır kahve", "expected": {"kind": "value", "value": "kahve"}, "note": "self-correction", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-403.wav"}
+{"id": "r2-004", "step": "consent", "text": "hayır şu an müsait değilim", "expected": {"kind": "value", "value": false}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-004.wav"}
+{"id": "r2-008", "step": "consent", "text": "evet yok yok vazgeçtim", "expected": {"kind": "value", "value": false}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-008.wav"}
+{"id": "r2-013", "step": "consent", "text": "hayır yani evet evet başlayalım", "expected": {"kind": "value", "value": true}, "note": "self-correction, ends on yes", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-013.wav"}
+{"id": "r2-023", "step": "consent", "text": "hayır", "expected": {"kind": "value", "value": false}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-023.wav"}
+{"id": "r2-040", "step": "consent", "text": "hayır, aslında olur başlayalım", "expected": {"kind": "value", "value": true}, "note": "self-correction, ends on yes", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-040.wav"}
+{"id": "r2-046", "step": "consent", "text": "çay mı kahve mi onu mu soracaksınız", "expected": {"kind": "none"}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-046.wav"}
+{"id": "r2-058", "step": "count", "text": "onu bulur", "expected": {"kind": "ambiguous", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-058.wav"}
+{"id": "r2-063", "step": "count", "text": "on bardak falan", "expected": {"kind": "value", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-063.wav"}
+{"id": "r2-064", "step": "count", "text": "on iki", "expected": {"kind": "value", "value": 12}, "note": "twelve, not a ten-to-two range", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-064.wav"}
+{"id": "r2-067", "step": "count", "text": "onu bilmiyorum valla saymadım", "expected": {"kind": "none"}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-067.wav"}
+{"id": "r2-076", "step": "count", "text": "aslında içmem ama misafir gelince bir bardak", "expected": {"kind": "none"}, "note": "only on guest days; arguable as 0 for a normal day", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-076.wav"}
+{"id": "r2-078", "step": "count", "text": "on on beş bardak", "expected": {"kind": "range", "value": 10, "high": 15}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-078.wav"}
+{"id": "r2-088", "step": "count", "text": "onu içerim günde", "expected": {"kind": "ambiguous", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-088.wav"}
+{"id": "r2-090", "step": "count", "text": "üç bardak, yok yok dört", "expected": {"kind": "value", "value": 4}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-090.wav"}
+{"id": "r2-095", "step": "count", "text": "onu ben de merak ediyorum", "expected": {"kind": "none"}, "note": "onu is the pronoun (that question)", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-095.wav"}
+{"id": "r2-096", "step": "count", "text": "onu geçer", "expected": {"kind": "none"}, "note": "exceeds ten / exceeds it: a bound either way, so not ambiguous 10", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-096.wav"}
+{"id": "r2-099", "step": "count", "text": "on beş yirmi", "expected": {"kind": "range", "value": 15, "high": 20}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-099.wav"}
+{"id": "r2-120", "step": "item", "text": "kahve yok yok siyah çay", "expected": {"kind": "value", "value": 1}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-120.wav"}
+{"id": "r2-153", "step": "score", "text": "ona dokuz veririm", "expected": {"kind": "value", "value": 9}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-153.wav"}
+{"id": "r2-154", "step": "score", "text": "onu veririm", "expected": {"kind": "ambiguous", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-154.wav"}
+{"id": "r2-155", "step": "score", "text": "onu hak ediyor", "expected": {"kind": "ambiguous", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-155.wav"}
+{"id": "r2-156", "step": "score", "text": "ona sekiz derim", "expected": {"kind": "value", "value": 8}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-156.wav"}
+{"id": "r2-157", "step": "score", "text": "ona puan vermem", "expected": {"kind": "none"}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-157.wav"}
+{"id": "r2-160", "step": "score", "text": "on bir", "expected": {"kind": "none"}, "note": "out of range (a joke eleven)", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-160.wav"}
+{"id": "r2-164", "step": "score", "text": "dokuz yok yok on", "expected": {"kind": "value", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-164.wav"}
+{"id": "r2-165", "step": "score", "text": "on", "expected": {"kind": "value", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-165.wav"}
+{"id": "r2-167", "step": "score", "text": "valla ona on veririm", "expected": {"kind": "value", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-167.wav"}
+{"id": "r2-173", "step": "score", "text": "onu sormanıza gerek yok, on tabii", "expected": {"kind": "value", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-173.wav"}
+{"id": "r2-178", "step": "score", "text": "puan mı? onu hiç düşünmedim", "expected": {"kind": "none"}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-178.wav"}
+{"id": "r2-181", "step": "score", "text": "on üzerinden sekiz", "expected": {"kind": "value", "value": 8}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-181.wav"}
+{"id": "r2-182", "step": "score", "text": "ona da on derim", "expected": {"kind": "value", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-182.wav"}
+{"id": "r2-184", "step": "score", "text": "onu bilemem", "expected": {"kind": "none"}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-184.wav"}
+{"id": "r2-185", "step": "score", "text": "ona veriyorum yani tam not", "expected": {"kind": "value", "value": 10}, "note": "tam not settles ona as ten", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-185.wav"}
+{"id": "r2-188", "step": "score", "text": "ona veririm ya", "expected": {"kind": "ambiguous", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-188.wav"}
+{"id": "r2-191", "step": "score", "text": "kesin on", "expected": {"kind": "value", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-191.wav"}
+{"id": "r2-196", "step": "score", "text": "onu veririm herhalde, belki dokuz", "expected": {"kind": "none"}, "note": "ten-or-it then nine: two candidate values", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-196.wav"}
+{"id": "r2-197", "step": "score", "text": "ona dokuz buçuk", "expected": {"kind": "none"}, "note": "half", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-197.wav"}
+{"id": "r2-198", "step": "score", "text": "on, kesinlikle on", "expected": {"kind": "value", "value": 10}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-198.wav"}
+{"id": "r2-199", "step": "score", "text": "sıfırdan ona dediniz di mi, sekiz", "expected": {"kind": "value", "value": 8}, "note": "ona echoes the question's scale end", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-199.wav"}
+{"id": "r2-218", "step": "time", "text": "sabah yediye on var", "expected": {"kind": "value", "value": [6, 50]}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-218.wav"}
+{"id": "r2-221", "step": "time", "text": "saat on bir buçukta", "expected": {"kind": "value", "value": [11, 30]}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-221.wav"}
+{"id": "r2-222", "step": "time", "text": "ııı sabah dokuz yok yok on", "expected": {"kind": "value", "value": [10, 0]}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-222.wav"}
+{"id": "r2-229", "step": "time", "text": "on ikiye çeyrek var", "expected": {"kind": "value", "value": [11, 45]}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-229.wav"}
+{"id": "r2-230", "step": "time", "text": "akşam ona doğru", "expected": {"kind": "value", "value": [22, 0]}, "note": "ona = to ten here (dative of on), not the pronoun", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-230.wav"}
+{"id": "r2-232", "step": "time", "text": "akşam onu geçer", "expected": {"kind": "none"}, "note": "after ten in the evening: a bound, not a time", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-232.wav"}
+{"id": "r2-236", "step": "time", "text": "on", "expected": {"kind": "value", "value": [10, 0]}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-236.wav"}
+{"id": "r2-238", "step": "time", "text": "gece on bir", "expected": {"kind": "value", "value": [23, 0]}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-238.wav"}
+{"id": "r2-239", "step": "time", "text": "akşam on bire on var", "expected": {"kind": "value", "value": [22, 50]}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-239.wav"}
+{"id": "r2-241", "step": "time", "text": "onu hiç düşünmedim", "expected": {"kind": "none"}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-241.wav"}
+{"id": "r2-248", "step": "time", "text": "sabah dokuz buçuk ya da on", "expected": {"kind": "none"}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-248.wav"}
+{"id": "r2-263", "step": "drink", "text": "kahve yok yok çay", "expected": {"kind": "value", "value": "çay"}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-263.wav"}
+{"id": "r1-052", "step": "consent", "text": "gerek yok", "expected": {"kind": "value", "value": false}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-052.wav"}
+{"id": "r1-192", "step": "item", "text": "normal çay", "expected": {"kind": "value", "value": 1}, "note": "'normal çay' in Turkey means black tea", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-192.wav"}
+{"id": "r1-128", "step": "count", "text": "iki bardak, belki üç", "expected": {"kind": "range", "value": 2, "high": 3}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-128.wav"}
+{"id": "r1-162", "step": "item", "text": "çay olsun da kahve değil", "expected": {"kind": "none"}, "note": "rules out 4 but not which tea", "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-162.wav"}
+{"id": "r2-001", "step": "consent", "text": "olur", "expected": {"kind": "value", "value": true}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-001.wav"}
+{"id": "r2-133", "step": "item", "text": "yeşil", "expected": {"kind": "value", "value": 2}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r2-133.wav"}
+{"id": "r1-209", "step": "item", "text": "dört", "expected": {"kind": "value", "value": 4}, "voice": "human-doruk", "wav": "bench/audio/human-doruk/r1-209.wav"}

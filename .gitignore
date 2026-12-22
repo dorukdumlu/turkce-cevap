@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+.env
+
+# benchmark audio: recorded, rendered or downloaded. The manifests are committed.
+bench/audio/*/

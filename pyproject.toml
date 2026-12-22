@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "turkce-cevap"
+version = "0.1.0"
+description = "Read short spoken Turkish answers (number, score, clock time, yes/no, a choice) from a speech recognizer's transcript, with rules and no model."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Doruk Dumlu" }]
+keywords = ["turkish", "voice", "asr", "stt", "slot-filling", "nlu"]
+classifiers = ["Programming Language :: Python :: 3", "Natural Language :: Turkish", "Topic :: Text Processing :: Linguistic"]
+
+[tool.setuptools]
+packages = ["turkce_cevap"]

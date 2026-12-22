@@ -1,0 +1,2 @@
+turkce-normalize==0.1.11
+pytest
