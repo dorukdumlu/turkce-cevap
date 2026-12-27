@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AUDIO = ROOT / "bench" / "audio"
-
+sys.path.insert(0, str(ROOT))
 
 from survey.hints import HINTS  # noqa: E402
 

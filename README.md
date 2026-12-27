@@ -1,5 +1,7 @@
 # turkce-cevap
 
+Write-up: [which recognizer for short answers](https://dorukdumlu.com/blog/short-answers-stt/)
+
 Read short spoken Turkish answers from what a speech recognizer wrote: a number, a score, a clock
 time, yes or no, one of the options that were read out. Rules, no model, no dependencies.
 
