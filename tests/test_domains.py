@@ -2,7 +2,9 @@
 
 import pytest
 
-from turkce_cevap import NONE, Parsed, parse_choice, parse_number, parse_score, parse_time, parse_yes_no
+from turkce_cevap import (
+    NONE, Parsed, parse_choice, parse_day_parts, parse_number, parse_score, parse_time, parse_yes_no,
+)
 
 PAYMENT = {"nakit": 1, "kart": 2, "havale": 3}
 
@@ -211,6 +213,48 @@ CHOICES = [
 ]
 
 
+# "bir de" is "also", and what a recognizer writes for "birde" (at one): chirp_3 wrote "Öğlen bir de,"
+ALSO = [
+    ("bir de sekizde", (8, 0)),
+    ("bir de akşam sekizde", (20, 0)),
+    ("Bir de 14:45", (14, 45)),
+    ("birde sekizde içerim", (8, 0)),
+    ("akşam sekizde bir de", (20, 0)),
+    ("sekiz bir de", (8, 0)),
+    ("bir de şey", None),
+    ("Bir de şunu soracaktım.", None),
+    ("bir de kahve", None),
+    ("sekizde bir de onda", None),  # two times
+    ("sabah sekizde bir de akşam", None),
+    ("öğlen bir de akşam sekizde", None),
+    # still one o'clock
+    ("bir de", (1, 0)),
+    ("birde", (1, 0)),
+    ("saat bir de", (1, 0)),
+    ("Öğlen bir de,", (13, 0)),
+    ("öğlen bir de içerim", (13, 0)),
+    ("öğleden sonra bir de", (13, 0)),
+    ("öğle tatilinde bir de", (13, 0)),
+    ("öğlen on ikide bir de", (12, 0)),
+    ("Gece yarısından sonra bir de...", (1, 0)),
+    ("akşam yemeğinden önce, öğlen birde", (13, 0)),
+    ("genelde bir de içerim", (1, 0)),
+    ("bir de içiyorum", (1, 0)),
+    ("birde iki kişi", (1, 0)),
+    ("yarın birde arayın", (1, 0)),
+    ("on bir de", (11, 0)),
+    ("gece on bir de içerim", (23, 0)),
+]
+ALSO_PARTS = [
+    ("sabah bir de akşam", ["sabah", "akşam"]),
+    ("bir de akşam", ["akşam"]),
+    ("Sabah içerim, bir de öğlen.", ["sabah", "öğle"]),
+    ("akşam bir de", ["akşam"]),
+    ("öğlen bir de", None),  # a clock time
+    ("gece birde", None),
+]
+
+
 @pytest.mark.parametrize("said,expected", NUMBERS)
 def test_numbers(said, expected):
     assert parse_number(said) == expected
@@ -219,6 +263,16 @@ def test_numbers(said, expected):
 @pytest.mark.parametrize("said,expected", TIMES)
 def test_times(said, expected):
     assert parse_time(said) == expected
+
+
+@pytest.mark.parametrize("said,expected", ALSO)
+def test_also_is_not_one_oclock(said, expected):
+    assert parse_time(said) == (Parsed("value", expected) if expected else NONE)
+
+
+@pytest.mark.parametrize("said,expected", ALSO_PARTS)
+def test_also_between_parts_of_the_day(said, expected):
+    assert parse_day_parts(said) == (Parsed("value", expected) if expected else NONE)
 
 
 @pytest.mark.parametrize("said,expected", YES_NO)

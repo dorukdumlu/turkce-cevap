@@ -517,11 +517,63 @@ DAY_PART_WORDS = (
 )
 
 
+# "bir de" is "also", and it is what a recognizer writes for "birde" (at one): chirp_3 wrote "Öğlen bir de,"
+# for "öğlen birde". People write "birde" for "also" too. The words around it decide.
+ALSO_RE = re.compile(r"\bbir( ?)de\b")
+ALSO = "ayrıca"
+BEFORE_ONE = ("saat", "öğle", "gece", "yarın", "bugün", "genel")  # "öğlen bir de": at one
+AFTER_ONE_RE = re.compile(r"iç\w*|gibi|falan|filan|işte|yani|genel\w*|herhalde|galiba|sanırım|olur|oluyor|olsun")
+
+
+def _names_clock(tokens: list[str]) -> bool:
+    """A part of the day or an hour said as one: "akşam", "sekizde", "14:45". Not "iki kişi"."""
+    for t in tokens:
+        word = _split_number_word(t)
+        if t.startswith(DAY_PARTS) or re.match(r"\d+[:.]\d\d", t) or (
+            word is not None and t != word[0] and t.endswith(("de", "da", "te", "ta"))
+        ):
+            return True
+    return False
+
+
+def _means_also(before: list[str], together: bool, after: list[str]) -> bool:
+    last = before[-1] if before else ""
+    if last in TEN_VALUES or last in SCALES:
+        return False  # "on bir de": eleven
+    at_one = last.startswith(BEFORE_ONE) or last == "sonra"
+    if together:
+        return not at_one and _names_clock(after[:1])
+    if _names_clock(after):
+        return True
+    if at_one:
+        return False
+    if not after:  # "akşam sekizde bir de": the caller is going on
+        if number_hits(before, onda_is_ten=True):
+            return True
+        # "öğle tatilinde bir de" is at one; there is no one o'clock in the evening
+        return not any(t.startswith(BEFORE_ONE) for t in before) and any(t.startswith(DAY_PARTS) for t in before)
+    return not all(AFTER_ONE_RE.fullmatch(t) for t in after)
+
+
+def _mark_also(low: str) -> str:
+    """The text with ALSO in place of every "bir de" that is not one o'clock."""
+    return ALSO_RE.sub(
+        lambda m: ALSO if _means_also(tokenize(low[: m.start()]), not m[1], tokenize(low[m.end():])) else m[0],
+        low,
+    )
+
+
+def _joins_two_times(low: str) -> bool:
+    """"sekizde bir de onda", "sabah sekizde bir de akşam"."""
+    before, also, after = low.partition(ALSO)
+    return bool(also) and _names_clock(tokenize(before)) and _names_clock(tokenize(after))
+
+
 def parse_day_parts(text: str) -> Parsed:
     """Parts of the day with no clock time: 'sabah, öğlen' -> ['sabah', 'öğle'];
     'saat olarak bilmiyorum ama sabah uyanınca' -> ['sabah']. With a number it is a clock
     time and parse_time reads it."""
-    low = after_correction(text)
+    low = _mark_also(after_correction(text))
     tokens = tokenize(low)
     if re.search(r"\d", low) or any(not h.ambiguous for h in number_hits(tokens, onda_is_ten=True)):
         return NONE
@@ -597,8 +649,8 @@ def _is_time_bound(tokens: list[str]) -> bool:
 def parse_time(text: str) -> Parsed:
     """A clock time as (hour, minute): 'öğleden sonra üçte' -> (15, 0), '14:45' -> (14, 45).
     A duration ('iki saat sonra'), a window and a bound ('altıdan sonra') are none."""
-    low = _with_number(text)
-    if _is_time_bound(tokenize(low)):
+    low = _mark_also(_with_number(text))
+    if _joins_two_times(low) or _is_time_bound(tokenize(low)):
         return NONE
     low = re.sub(r"(?<![\d.:])([01]\d|2[0-3])([0-5]\d)(?![\d.:])", r"\1:\2", low)  # "1430"
     clock = None
